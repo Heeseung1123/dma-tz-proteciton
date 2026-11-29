@@ -145,25 +145,74 @@ ST 원본과 직접 비교하지 않은 이유: 원본은 FreeRTOS 버전과 MPU
 Secure `.text` 12664 B 를 나누면: 필요 3242 (veneer 16 B 는 `.gnu.sgstubs` 에 있으므로 뺌) + 비교·측정 918 + D8/D11 734 + **나머지 7770 B**.
 나머지는 HAL, startup, FreeRTOS Secure context, Secure 힙, libc, LED 예제 등 DMA 보호와 관계없는 코드다.
 
-## 4. -O0 의 영향 (Secure)
+## 4. 최적화 단계별 필요 비용 (Secure, -O0 / -O1 / -O2 / -O3 / -Os / -Oz / -Og)
 
-Secure 는 CubeIDE 기본값 -O0 로 빌드한다. 같은 소스를 다시 컴파일해 함수 크기를 쟀다 (`scripts/eval/secure_opt_sizes.sh`, [실측: 오브젝트]):
+Secure 는 CubeIDE 기본값 -O0 로 빌드한다. 같은 소스를 단계마다 **전체 링크**해서 §2.1 의 필요 비용을 다시 셌다
+(`scripts/eval/secure_opt_overhead.sh <outdir>`, [실측: 정적 크기]. 보드 실행 없음).
 
-| 함수 | -O0 | -O1 | -Os |
-|---|---|---|---|
-| `dma_boot_config` (+ 보조 2 개, -O1 부터 인라인) | 912 | 456 | 408 |
-| `HAL_GTZC_MPCBB_ConfigMemAttributes` | 492 | 304 | 228 |
-| `SECURE_dma_m2m_init` (+ ArmGuard, NVIC 보조 인라인) | 256 + 80 + 316 | 316 | 300 |
-| `DMA1_Channel1_IRQHandler` | 112 | 80 | 76 |
-| `SECURE_dma_m2m_start_svc` (asm) | 130 | 126 | 126 |
+- 링크: `llvm_dma_cluster/scripts/build_secure.sh` 에서 `-O0` 만 바꾼 사본을 쓴다. NS 는 `build/ns/ns.elf` 를 그대로 쓰고,
+  ③ 생성물은 `build/secure/gen` 사본을 쓴다. 모든 단계에서 veneer 16 개가 ⓪ 과 같다 (NS 재링크 불필요).
+- -O1 이상에서는 `main.c` 의 부팅 함수와 CMSIS NVIC 보조 함수가 호출한 쪽에 인라인되어 크기를 따로 셀 수 없다. 그래서 다음 세 가지로 셌다.
+  - **ablation**: 소스 사본에서 호출 줄만 지우고 오브젝트 `.text` 합계 차이를 잰다.
+    - 부팅 (main.c 몫): `Secure_DMA_LockAllChannels();`, `Secure_TZIC_Init();`, `dma_boot_config()` 호출을 지운다.
+    - 완료 통지 (인라인 몫): `NVIC_SetTargetState/SetPendingIRQ(SECURE_DMA_DOORBELL_IRQn)` 3 곳을 지운다.
+    - 요청·전송 함수 크기는 doorbell 을 지운 오브젝트에서 잰다.
+  - `GTZC_IRQHandler` 원래 부분: `baseline` 태그의 `secure_nsc.c` 를 같은 단계로 컴파일한 크기다.
+  - 나머지 (`HAL_GTZC_MPCBB_ConfigMemAttributes`, `secure_dma_boot.o`, `cmse.o`, 중재자): 링크 map 의 크기다.
+- -O0 열은 §2.1 과 16 B 다르다 (3274 vs 3258). ablation 은 호출 지점과 반환값 저장까지 센다 (`dma_boot_config` 호출, D8 의 doorbell 호출).
+  §2.1 에서는 이 몇 바이트를 `main` 과 D8 쪽에 두었다.
 
-- -O0 에서는 CMSIS `static inline` NVIC 보조 함수가 번역 단위마다 따로 생긴다 (필요 비용 안에 688 B). -O1 부터는 호출한 곳에 인라인된다.
-- `main.c` 의 부팅 함수는 -O1 부터 `main` 에 인라인되어 따로 셀 수 없다. 그래서 -Os 의 필요 비용 합계는 내지 않았다.
-  위 표의 분리 가능한 항목만 보면 2298 B → 1138 B (−50 %) 다. 전체로도 Secure 필요 비용이 절반 가까이 줄 것으로 본다 [추정].
+### 4.1 필요 비용 (B)
+
+| 분류 | 구성 요소 | -O0 | -O1 | -O2 | -O3 | -Os | -Oz | -Og |
+|---|---|---|---|---|---|---|---|---|
+| 부팅 | main.c: `LockAllChannels` + `TZIC_Init` + NVIC 보조 3 개 + `dma_boot_config` 호출 | 520 | 176 | 176 | 176 | 176 | 176 | 204 |
+| 부팅 | `HAL_GTZC_MPCBB_ConfigMemAttributes` | 492 | 304 | 256 | 256 | 228 | 228 | 288 |
+| 부팅 | `secure_dma_boot.o` (`dma_boot_config` + `prvSetTag` + `prvMaxTags`) | 912 | 456 | 424 | 864 | 408 | 408 | 496 |
+| 요청 | `SECURE_dma_m2m_start_svc` (asm) | 130 | 126 | 128 | 128 | 126 | 126 | 126 |
+| 요청 | `SECURE_dma_m2m_init` + `ArmGuardIrqOnce` + NVIC 보조 4 개 | 644 | 300 | 288 | 288 | 284 | 284 | 312 |
+| 요청 | NSC veneer 2 개 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
+| 전송 | `DMA1_Channel1_IRQHandler` | 112 | 68 | 76 | 76 | 60 | 60 | 68 |
+| 전송 | `GTZC_IRQHandler` 원래 부분 | 52 | 36 | 36 | 36 | 36 | 36 | 36 |
+| 완료 통지 | `cmse_check_address_range` (libgcc 에 미리 빌드되어 있어 단계와 무관) | 216 | 216 | 216 | 216 | 216 | 216 | 216 |
+| 완료 통지 | doorbell NVIC 호출 3 곳 (인라인 몫) | 180 | 44 | 44 | 48 | 48 | 48 | 44 |
+| | **Secure 필요 Flash** | **3274** | **1742** | **1660** | **2104** | **1598** | **1598** | **1806** |
+| | Secure 필요 SRAM | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| | **+ NS (clang -O2 LTO, 단계와 무관) Flash 394 / SRAM 639** | | | | | | | |
+| | **필요 Flash 합계** | **3668** | **2136** | **2054** | **2498** | **1992** | **1992** | **2200** |
+| | **필요 SRAM 합계** | 648 | 648 | 648 | 648 | 648 | 648 | 648 |
+
+### 4.2 필요 비용에서 뺀 것과 이미지 전체 (B)
+
+| 항목 | -O0 | -O1 | -O2 | -O3 | -Os | -Oz | -Og |
+|---|---|---|---|---|---|---|---|
+| 비교·측정용 (C/asm 중재자, 테이블 방식 + `g_dma_tbl`, `SECURE_nop3`, veneer 4 개) | 1014 | 1044 | 860 | 808 | 836 | 836 | 1060 |
+| D8/D11 (GTZC 확장 부분, `prvTzicLog`, `prvGuardDist`, `secure_guard_bind.o`, rodata 16, `.gbind_zero_table`) | 762 | 516 | 572 | 732 | 440 | 440 | 484 |
+| Secure `.text` 전체 | 12664 | 8456 | 8104 | 9512 | 7408 | 7408 | 8744 |
+| Secure Flash 전체 (isr_vector, text, rodata, init/fini, data, sgstubs, gbind_zero_table) | 13520 | 9304 | 8952 | 10296 | 8256 | 8256 | 9600 |
+| Secure `.data` / `.bss` | 32 / 10448 | 16 / 10448 | 16 / 10448 | 16 / 10448 | 16 / 10448 | 16 / 10448 | 16 / 10448 |
+
+### 4.3 해석
+
+- -O0 → -Os 에서 Secure 필요 비용은 3274 → 1598 B (−51 %), 필요 Flash 합계는 3668 → 1992 B (−46 %) 로 줄어든다.
+  가장 작은 단계는 -Os 와 -Oz 다. 이 빌드에서는 -Os 와 -Oz 의 이미지 크기가 같다 [실측].
+- **-O3 는 -O2 보다 크다** (2104 vs 1660). 거의 전부 `dma_boot_config` 때문이다 (424 → 864). manifest 를 검사하는 반복문이 펼쳐지고 벡터화된다 [추정: 크기로만 판단, 디스어셈블 미확인].
+- 단계에 따라 크게 줄어드는 것은 -O0 의 산물이다.
+  - CMSIS `static inline` NVIC 보조 함수가 번역 단위마다 따로 생긴다: 부팅 204 + 요청 316 + doorbell 168.
+  - 스택을 거쳐 load/store 를 반복한다.
+- 단계와 거의 관계없는 것:
+  - 중재자 `SECURE_dma_m2m_start_svc` (naked asm, 126–130 B)
+  - `cmse_check_address_range` (216 B)
+  - Secure SRAM 9 B
+  - NS 쪽 전부
+- 요청마다 실행되는 중재자의 크기는 단계와 관계가 없다. 그래서 최적화 단계 선택은 주로 부팅 코드 (-O0 1924 → -Os 812 B) 와 `SECURE_dma_m2m_init` 에 영향을 준다.
+  사이클은 이 문서에서 재지 않았다. -O 를 바꾸면 C 중재자 (비교 대상) 와 ISR 의 사이클이 달라진다.
+- -Os 이상 이미지는 크기만 쟀다. 보드에서 동작을 확인하지 않았다 (veneer 집합·주소는 ⓪ 과 같음).
 
 ## 5. 요약
 
 - 논문 구현에 필요한 메모리: **Flash 3652 B (Secure 3258 + NS 394), SRAM 648 B (Secure 9 + NS 639)**. GCC -O0 Secure 기준.
+- Secure 를 -Os/-Oz 로 빌드하면 필요 Flash 는 **1992 B** (Secure 1598 + NS 394) 이고, -O2 는 2054 B, -O3 는 2498 B 다. SRAM 은 648 B 로 같다 (§4).
 - SRAM 은 거의 전부 guard 블록 512 B (논문 설계상 고정, 태스크당 256 B) 와 배치 낭비 123 B 다. Secure SRAM 은 9 B 뿐이다.
 - Flash 의 절반 이상 (1912 B) 이 부팅 때 한 번 도는 설정 코드다. 요청마다 도는 중재자 자체는 130 B 다.
 - baseline 대비 Secure Flash 는 +3192 B 다. 이 수치에는 비교·측정용 코드와 D8/D11 확장이 들어 있고, baseline 에 이미 있던 PoC 중재자는 빠져 있다. 그래서 "필요 비용" 으로 쓰면 안 된다.
@@ -181,6 +230,7 @@ python3 $M $SP/wt_baseline/<P>/Secure/Debug/FreeRTOS_SecureIOToggle_TrustZone_Se
 python3 $M llvm_dma_cluster/build/secure/secure.elf.map > llvm_s.tsv
 python3 $M llvm_dma_cluster/build/ns/ns.elf.map lld > llvm_ns.tsv
 python3 scripts/eval/map_diff.py base_s.tsv llvm_s.tsv
-bash scripts/eval/secure_opt_sizes.sh Os $SP/os      # -O 영향
+bash scripts/eval/secure_opt_sizes.sh Os $SP/os      # 함수 단위 -O 영향 (참고)
+bash scripts/eval/secure_opt_overhead.sh $SP/opt     # §4 단계별 필요 비용 → $SP/opt/opt_overhead.tsv
 ```
 `<P>` = `Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/STM32CubeIDE`.
