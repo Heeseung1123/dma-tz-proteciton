@@ -1,0 +1,2 @@
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_init.c:63:36:SecureInit_DePrioritizeNSExceptions	16	static,ignoring_inline_asm
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_init.c:81:36:SecureInit_EnableNSFPUAccess	16	static,ignoring_inline_asm

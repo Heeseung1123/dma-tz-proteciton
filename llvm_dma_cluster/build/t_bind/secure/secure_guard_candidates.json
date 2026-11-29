@@ -1,0 +1,462 @@
+{
+  "boot_fn": "dma_boot_config",
+  "boot_functions": 178,
+  "chosen": [
+    {
+      "align": 4,
+      "annotated": true,
+      "gcc_section": ".bss.g_tzic_sum",
+      "name": "g_tzic_sum",
+      "pin": -1,
+      "size": 8
+    },
+    {
+      "align": 4,
+      "annotated": true,
+      "gcc_section": ".bss.g_tzic_log0",
+      "name": "g_tzic_log0",
+      "pin": 0,
+      "size": 116
+    },
+    {
+      "align": 4,
+      "annotated": true,
+      "gcc_section": ".bss.g_tzic_log1",
+      "name": "g_tzic_log1",
+      "pin": 1,
+      "size": 116
+    }
+  ],
+  "mode": "annotated",
+  "notes": [],
+  "possible": [
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.pSecureErrorCallback",
+      "name": "pSecureErrorCallback",
+      "pin": -1,
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.s_ns_status",
+      "name": "s_ns_status",
+      "pin": -1,
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.g_tzic_sr3_at_arm",
+      "name": "g_tzic_sr3_at_arm",
+      "pin": -1,
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.pxEnd",
+      "name": "pxEnd",
+      "pin": -1,
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.xFreeBytesRemaining",
+      "name": "xFreeBytesRemaining",
+      "pin": -1,
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.xStart",
+      "name": "xStart",
+      "pin": -1,
+      "size": 8
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.xMinimumEverFreeBytesRemaining",
+      "name": "xMinimumEverFreeBytesRemaining",
+      "pin": -1,
+      "size": 4
+    }
+  ],
+  "rejected": [
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.g_dma_boot_status",
+      "name": "g_dma_boot_status",
+      "pin": -1,
+      "reason": "0 이 아닌 초기값 (.data)",
+      "size": 4
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss.s_busy",
+      "name": "s_busy",
+      "pin": -1,
+      "reason": "설정의 exclude 목록",
+      "size": 1
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.g_dma_tbl",
+      "name": "g_dma_tbl",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 64
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss..str",
+      "name": ".str",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 6
+    },
+    {
+      "align": 16,
+      "annotated": false,
+      "gcc_section": ".bss..str.1",
+      "name": ".str.1",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 143
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss..str.2",
+      "name": ".str.2",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss..str.3",
+      "name": ".str.3",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.s_tzic_logs",
+      "name": "s_tzic_logs",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.pSecureFaultCallback",
+      "name": "pSecureFaultCallback",
+      "pin": -1,
+      "reason": "부팅 경로(MPCBB 설정 전)에서 사용",
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.environ",
+      "name": "environ",
+      "pin": -1,
+      "reason": "0 이 아닌 초기값 (.data)",
+      "size": 4
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss._estack",
+      "name": "_estack",
+      "pin": -1,
+      "reason": "선언만 있음",
+      "size": 0
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss._Min_Stack_Size",
+      "name": "_Min_Stack_Size",
+      "pin": -1,
+      "reason": "선언만 있음",
+      "size": 0
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss._end",
+      "name": "_end",
+      "pin": -1,
+      "reason": "선언만 있음",
+      "size": 0
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss..str.4",
+      "name": ".str.4",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 14
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss..str.1.5",
+      "name": ".str.1.5",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 2,
+      "annotated": false,
+      "gcc_section": ".bss.LED_PIN",
+      "name": "LED_PIN",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.LED_PORT",
+      "name": "LED_PORT",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.hpb_exti",
+      "name": "hpb_exti",
+      "pin": -1,
+      "reason": "부팅 경로(MPCBB 설정 전)에서 사용",
+      "size": 12
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.uwTickFreq",
+      "name": "uwTickFreq",
+      "pin": -1,
+      "reason": "0 이 아닌 초기값 (.data)",
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.uwTick",
+      "name": "uwTick",
+      "pin": -1,
+      "reason": "부팅 경로(MPCBB 설정 전)에서 사용",
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.pFlash",
+      "name": "pFlash",
+      "pin": -1,
+      "reason": "0 이 아닌 초기값 (.data)",
+      "size": 28
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.SystemCoreClock",
+      "name": "SystemCoreClock",
+      "pin": -1,
+      "reason": "0 이 아닌 초기값 (.data)",
+      "size": 4
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.uwTickPrio",
+      "name": "uwTickPrio",
+      "pin": -1,
+      "reason": "0 이 아닌 초기값 (.data)",
+      "size": 4
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss.AHBPrescTable",
+      "name": "AHBPrescTable",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 16
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss.APBPrescTable",
+      "name": "APBPrescTable",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.MSIRangeTable",
+      "name": "MSIRangeTable",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 64
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.RCCEx_PLLSAI2_Config",
+      "name": "switch.table.RCCEx_PLLSAI2_Config",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 12
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.HAL_TIM_IC_Start_IT",
+      "name": "switch.table.HAL_TIM_IC_Start_IT",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 16
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.HAL_TIM_IC_Stop_IT",
+      "name": "switch.table.HAL_TIM_IC_Stop_IT",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 16
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.HAL_TIMEx_ConfigBreakInput",
+      "name": "switch.table.HAL_TIMEx_ConfigBreakInput",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 32
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.HAL_TIMEx_ConfigBreakInput.1",
+      "name": "switch.table.HAL_TIMEx_ConfigBreakInput.1",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 32
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.HAL_TIMEx_ConfigBreakInput.2",
+      "name": "switch.table.HAL_TIMEx_ConfigBreakInput.2",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 32
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.HAL_TIMEx_ConfigBreakInput.3",
+      "name": "switch.table.HAL_TIMEx_ConfigBreakInput.3",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 32
+    },
+    {
+      "align": 2,
+      "annotated": false,
+      "gcc_section": ".bss.UARTPrescTable",
+      "name": "UARTPrescTable",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 24
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.UART_SetConfig",
+      "name": "switch.table.UART_SetConfig",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 16
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.switch.table.UART_SetConfig.5",
+      "name": "switch.table.UART_SetConfig.5",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 16
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss.UARTEx_SetNbDataToProcess.numerator",
+      "name": "UARTEx_SetNbDataToProcess.numerator",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 1,
+      "annotated": false,
+      "gcc_section": ".bss.UARTEx_SetNbDataToProcess.denominator",
+      "name": "UARTEx_SetNbDataToProcess.denominator",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.SecureContext_Init.ulSecureContextsInitialized",
+      "name": "SecureContext_Init.ulSecureContextsInitialized",
+      "pin": -1,
+      "reason": "이름에 '.' (함수 안 static 또는 이름 충돌로 변경됨)",
+      "size": 1
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.xSecureContexts",
+      "name": "xSecureContexts",
+      "pin": -1,
+      "reason": "부팅 경로(MPCBB 설정 전)에서 사용",
+      "size": 128
+    },
+    {
+      "align": 4,
+      "annotated": false,
+      "gcc_section": ".bss.k_guard_bind_ns",
+      "name": "k_guard_bind_ns",
+      "pin": -1,
+      "reason": "상수 (Flash)",
+      "size": 8
+    }
+  ],
+  "version": 1
+}

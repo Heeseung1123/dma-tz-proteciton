@@ -1,0 +1,802 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 _Min_Heap_Size = 0x200
+       0        0        0     1 _Min_Stack_Size = 0x400
+       0        0        0     1 _estack = ORIGIN ( RAM ) + LENGTH ( RAM )
+ 8040000  8040000      1f8     1 .isr_vector
+ 8040000  8040000        0     1         . = ALIGN ( 8 )
+ 8040000  8040000      1f4     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Projects_STM32L562E-DK_Applications_FreeRTOS_FreeRTOS_SecureIOToggle_TrustZone_STM32CubeIDE_NonSecure_Application_Startup_startup_stm32l562qeixq_s.o:(.isr_vector)
+ 8040000  8040000        0     1                 g_pfnVectors
+ 80401f4  80401f4        4     1         . = ALIGN ( 8 )
+ 8040400  8040400       ac     4 .dma_manifest
+ 8040400  8040400       ac     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.dma_manifest)
+ 8040400  8040400       ac     1                 g_dma_manifest
+ 80404ac  80404ac        0     1 
+ 80404ac  80404ac        0     1 
+ 80404c0  80404c0     7ac0    32 .privileged_functions
+ 80404c0  80404c0        0     1         . = ALIGN ( 32 )
+ 80404c0  80404c0        0     1         __privileged_functions_start__ = .
+ 80404c0  80404c0      23e     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(privileged_functions)
+ 80404c0  80404c0        0     1                 program_mpu_first_task
+ 80404c0  80404c0        0     1                 $t.0
+ 80404c1  80404c1       84     1                 vRestoreContextOfFirstTask
+ 80404fa  80404fa        0     1                 restore_context_first_task
+ 8040500  8040500        0     1                 restore_special_regs_first_task
+ 8040514  8040514        0     1                 restore_general_regs_first_task
+ 8040520  8040520        0     1                 restore_context_done_first_task
+ 804052c  804052c        0     1                 $d.1
+ 8040544  8040544        0     1                 $t.3
+ 8040545  8040545        e     1                 vRaisePrivilege
+ 8040555  8040555       20     1                 vStartFirstTask
+ 8040570  8040570        0     1                 $d.5
+ 8040574  8040574        0     1                 $t.6
+ 8040575  8040575       16     1                 ulSetInterruptMask
+ 804058d  804058d        e     1                 vClearInterruptMask
+ 804059d  804059d      114     1                 PendSV_Handler
+ 80405a8  80405a8        0     1                 save_s_context
+ 80405b2  80405b2        0     1                 save_ns_context
+ 80405b8  80405b8        0     1                 save_general_regs
+ 80405e2  80405e2        0     1                 save_special_regs
+ 80405f4  80405f4        0     1                 select_next_task
+ 8040610  8040610        0     1                 program_mpu
+ 804064a  804064a        0     1                 restore_context
+ 8040650  8040650        0     1                 restore_special_regs
+ 8040666  8040666        0     1                 restore_s_context
+ 8040670  8040670        0     1                 restore_ns_context
+ 8040676  8040676        0     1                 restore_general_regs
+ 8040694  8040694        0     1                 restore_context_done
+ 8040698  8040698        0     1                 $d.7
+ 80406b0  80406b0        0     1                 $t.8
+ 80406b1  80406b1       40     1                 SVC_Handler
+ 80406d4  80406d4        0     1                 syscall_enter
+ 80406da  80406da        0     1                 syscall_exit
+ 80406e0  80406e0        0     1                 dma_m2m_start_svc
+ 80406f1  80406f1        e     1                 vPortFreeSecureContext
+ 8040700  8040700     7818     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(privileged_functions)
+ 8040700  8040700        0     1                 $t.15
+ 8040701  8040701      156     1                 xEventGroupSetBits
+ 8040859  8040859      1ae     1                 xEventGroupWaitBits
+ 8040a09  8040a09      1ce     1                 MPU_xTaskDelayUntilImpl
+ 8040bd9  8040bd9      186     1                 MPU_vTaskDelayImpl
+ 8040d61  8040d61       fa     1                 MPU_uxTaskPriorityGetImpl
+ 8040e5d  8040e5d      15a     1                 MPU_eTaskGetStateImpl
+ 8040fb9  8040fb9       9e     1                 MPU_vTaskGetInfoImpl
+ 8041059  8041059       b2     1                 MPU_vTaskSuspendImpl
+ 804110d  804110d      168     1                 MPU_vTaskResumeImpl
+ 8041275  8041275        c     1                 MPU_xTaskGetTickCountImpl
+ 8041281  8041281        c     1                 MPU_uxTaskGetNumberOfTasksImpl
+ 804128d  804128d      5e2     1                 MPU_uxTaskGetSystemStateImpl
+ 8041871  8041871       fa     1                 MPU_uxTaskGetStackHighWaterMarkImpl
+ 804196d  804196d       24     1                 MPU_xTaskGetCurrentTaskHandleImpl
+ 8041991  8041991       ae     1                 MPU_GetIndexForHandle
+ 8041a41  8041a41       26     1                 MPU_xTaskGetSchedulerStateImpl
+ 8041a69  8041a69       68     1                 MPU_vTaskSetTimeOutStateImpl
+ 8041ad1  8041ad1       44     1                 MPU_xTaskCheckForTimeOutImpl
+ 8041b15  8041b15       be     1                 MPU_xTaskGenericNotifyImpl
+ 8041bd5  8041bd5       4a     1                 MPU_xTaskGenericNotifyWaitImpl
+ 8041c21  8041c21      126     1                 MPU_ulTaskGenericNotifyTakeImpl
+ 8041d49  8041d49      116     1                 MPU_xTaskGenericNotifyStateClearImpl
+ 8041e61  8041e61      112     1                 MPU_ulTaskGenericNotifyValueClearImpl
+ 8041f75  8041f75      1a2     1                 MPU_xTaskCreateRestricted
+ 8042119  8042119      176     1                 MPU_vTaskGenericNotifyGiveFromISR
+ 8042291  8042291       d6     1                 MPU_xQueueGenericSendImpl
+ 8042369  8042369       b6     1                 MPU_uxQueueMessagesWaitingImpl
+ 8042421  8042421       be     1                 MPU_uxQueueSpacesAvailableImpl
+ 80424e1  80424e1       ba     1                 MPU_xQueueReceiveImpl
+ 804259d  804259d       ba     1                 MPU_xQueuePeekImpl
+ 8042659  8042659       9a     1                 MPU_xQueueSemaphoreTakeImpl
+ 80426f5  80426f5       c6     1                 MPU_xQueueGetMutexHolderImpl
+ 80427bd  80427bd       b6     1                 MPU_xQueueTakeMutexRecursiveImpl
+ 8042875  8042875       9c     1                 MPU_xQueueGiveMutexRecursiveImpl
+ 8042911  8042911       76     1                 MPU_vQueueAddToRegistryImpl
+ 8042989  8042989       f6     1                 MPU_vQueueUnregisterQueueImpl
+ 8042a81  8042a81       f2     1                 MPU_pcQueueGetNameImpl
+ 8042b75  8042b75       b6     1                 MPU_pvTimerGetTimerIDImpl
+ 8042c2d  8042c2d       ac     1                 MPU_vTimerSetTimerIDImpl
+ 8042cd9  8042cd9       be     1                 MPU_xTimerIsTimerActiveImpl
+ 8042d99  8042d99       1e     1                 MPU_xTimerGetTimerDaemonTaskHandleImpl
+ 8042db9  8042db9       a6     1                 MPU_xTimerGenericCommandFromTaskImpl
+ 8042e61  8042e61       7e     1                 MPU_pcTimerGetNameImpl
+ 8042ee1  8042ee1       c4     1                 MPU_vTimerSetReloadModeImpl
+ 8042fa5  8042fa5       be     1                 MPU_xTimerGetReloadModeImpl
+ 8043065  8043065       be     1                 MPU_uxTimerGetReloadModeImpl
+ 8043125  8043125       7e     1                 MPU_xTimerGetPeriodImpl
+ 80431a5  80431a5       7e     1                 MPU_xTimerGetExpiryTimeImpl
+ 8043225  8043225       ba     1                 MPU_xEventGroupWaitBitsImpl
+ 80432e1  80432e1       ba     1                 MPU_xEventGroupClearBitsImpl
+ 804339d  804339d       7e     1                 MPU_xEventGroupSetBitsImpl
+ 804341d  804341d      206     1                 MPU_xEventGroupSyncImpl
+ 8043625  8043625       7e     1                 MPU_uxEventGroupGetNumberImpl
+ 80436a5  80436a5       72     1                 MPU_vEventGroupSetNumberImpl
+ 8043719  8043719      448     1                 MPU_xStreamBufferSendImpl
+ 8043b61  8043b61      286     1                 MPU_xStreamBufferReceiveImpl
+ 8043de9  8043de9       ce     1                 MPU_xStreamBufferIsFullImpl
+ 8043eb9  8043eb9       86     1                 MPU_xStreamBufferIsEmptyImpl
+ 8043f41  8043f41       c6     1                 MPU_xStreamBufferSpacesAvailableImpl
+ 8044009  8044009       8a     1                 MPU_xStreamBufferBytesAvailableImpl
+ 8044095  8044095       8a     1                 MPU_xStreamBufferSetTriggerLevelImpl
+ 8044121  8044121       e6     1                 MPU_xStreamBufferNextMessageLengthBytesImpl
+ 8044209  8044209       e6     1                 vPortSVCHandler_C
+ 804421c  804421c        0     1                 $d.16
+ 8044222  8044222        0     1                 $t.17
+ 80442f1  80442f1       2e     1                 vPortExitCritical
+ 8044321  8044321      152     1                 vSystemCallEnter
+ 8044475  8044475        2     1                 vRequestSystemCallExit
+ 8044479  8044479      126     1                 vSystemCallExit
+ 80445a1  80445a1      138     1                 xPortIsAuthorizedToAccessBuffer
+ 80446d9  80446d9      1a0     1                 pvPortMalloc
+ 8044879  8044879      106     1                 vPortFree
+ 8044981  8044981      5e6     1                 xQueueGenericSend
+ 8044f69  8044f69       f8     1                 prvUnlockQueue
+ 8045061  8045061      532     1                 xQueueSemaphoreTake
+ 8045595  8045595      52e     1                 xQueueReceive
+ 8045ac5  8045ac5      526     1                 xQueuePeek
+ 8045fed  8045fed      10a     1                 vQueueAddToRegistry
+ 80460f9  80460f9       c2     1                 vTaskSwitchContext
+ 80461bd  80461bd      2be     1                 prvInitialiseNewTask
+ 804647d  804647d      282     1                 prvAddNewTaskToReadyList
+ 8046701  8046701      1c4     1                 xTaskResumeAll
+ 80468c5  80468c5      1bc     1                 xTaskIncrementTick
+ 8046a81  8046a81      256     1                 vTaskSuspend
+ 8046cd9  8046cd9       e2     1                 prvIdleTask
+ 8046dbd  8046dbd      1ea     1                 vTaskGetInfo
+ 8046fa9  8046fa9       80     1                 vTaskPlaceOnEventList
+ 8047029  8047029      198     1                 prvAddCurrentTaskToDelayedList
+ 80471c1  80471c1       ec     1                 xTaskRemoveFromEventList
+ 80472ad  80472ad       b6     1                 xTaskCheckForTimeOut
+ 8047365  8047365       d0     1                 xTaskPriorityInherit
+ 8047435  8047435       b6     1                 xTaskPriorityDisinherit
+ 80474ed  80474ed       c2     1                 vTaskPriorityDisinheritAfterTimeout
+ 80475b1  80475b1      14a     1                 xTaskGenericNotifyWait
+ 80476fd  80476fd      152     1                 xTaskGenericNotify
+ 8047752  8047752        0     1                 $d.19
+ 8047758  8047758        0     1                 $t.20
+ 8047851  8047851       72     1                 xTaskGenericNotifyStateClear
+ 80478c5  80478c5      4be     1                 prvTimerTask
+ 8047bae  8047bae        0     1                 $d.21
+ 8047bb8  8047bb8        0     1                 $t.22
+ 8047d85  8047d85      138     1                 prvSampleTimeNow
+ 8047ebd  8047ebd       5c     1                 xTimerGenericCommandFromTask
+ 8047f18  8047f18       50     4         <internal>:(.text.thunk)
+ 8047f68  8047f68       18     1         . = ALIGN ( 32 )
+ 8047f80  8047f80        0     1         __privileged_functions_end__ = . - 1
+ 8047f80  8047f80      480    32 .freertos_system_calls
+ 8047f80  8047f80        0     1         . = ALIGN ( 32 )
+ 8047f80  8047f80        0     1         __syscalls_flash_start__ = .
+ 8047f80  8047f80      474     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_mpu_wrappers_v2_asm_c.o:(freertos_system_calls)
+ 8047f80  8047f80        0     1                 $t.0
+ 8047f81  8047f81       14     1                 MPU_xTaskDelayUntil
+ 8047f8e  8047f8e        0     1                 MPU_xTaskDelayUntil_Priv
+ 8047f92  8047f92        0     1                 MPU_xTaskDelayUntil_Unpriv
+ 8047f95  8047f95       14     1                 MPU_vTaskDelay
+ 8047fa2  8047fa2        0     1                 MPU_vTaskDelay_Priv
+ 8047fa6  8047fa6        0     1                 MPU_vTaskDelay_Unpriv
+ 8047fa9  8047fa9       14     1                 MPU_uxTaskPriorityGet
+ 8047fb6  8047fb6        0     1                 MPU_uxTaskPriorityGet_Priv
+ 8047fba  8047fba        0     1                 MPU_uxTaskPriorityGet_Unpriv
+ 8047fbd  8047fbd       14     1                 MPU_eTaskGetState
+ 8047fca  8047fca        0     1                 MPU_eTaskGetState_Priv
+ 8047fce  8047fce        0     1                 MPU_eTaskGetState_Unpriv
+ 8047fd1  8047fd1       14     1                 MPU_vTaskGetInfo
+ 8047fde  8047fde        0     1                 MPU_vTaskGetInfo_Priv
+ 8047fe2  8047fe2        0     1                 MPU_vTaskGetInfo_Unpriv
+ 8047fe5  8047fe5       14     1                 MPU_vTaskSuspend
+ 8047ff2  8047ff2        0     1                 MPU_vTaskSuspend_Priv
+ 8047ff6  8047ff6        0     1                 MPU_vTaskSuspend_Unpriv
+ 8047ff9  8047ff9       14     1                 MPU_vTaskResume
+ 8048006  8048006        0     1                 MPU_vTaskResume_Priv
+ 804800a  804800a        0     1                 MPU_vTaskResume_Unpriv
+ 804800d  804800d       14     1                 MPU_xTaskGetTickCount
+ 804801a  804801a        0     1                 MPU_xTaskGetTickCount_Priv
+ 804801e  804801e        0     1                 MPU_xTaskGetTickCount_Unpriv
+ 8048021  8048021       14     1                 MPU_uxTaskGetNumberOfTasks
+ 804802e  804802e        0     1                 MPU_uxTaskGetNumberOfTasks_Priv
+ 8048032  8048032        0     1                 MPU_uxTaskGetNumberOfTasks_Unpriv
+ 8048035  8048035       14     1                 MPU_uxTaskGetSystemState
+ 8048042  8048042        0     1                 MPU_uxTaskGetSystemState_Priv
+ 8048046  8048046        0     1                 MPU_uxTaskGetSystemState_Unpriv
+ 8048049  8048049       14     1                 MPU_uxTaskGetStackHighWaterMark
+ 8048056  8048056        0     1                 MPU_uxTaskGetStackHighWaterMark_Priv
+ 804805a  804805a        0     1                 MPU_uxTaskGetStackHighWaterMark_Unpriv
+ 804805d  804805d       14     1                 MPU_xTaskGetCurrentTaskHandle
+ 804806a  804806a        0     1                 MPU_xTaskGetCurrentTaskHandle_Priv
+ 804806e  804806e        0     1                 MPU_xTaskGetCurrentTaskHandle_Unpriv
+ 8048071  8048071       14     1                 MPU_xTaskGetSchedulerState
+ 804807e  804807e        0     1                 MPU_xTaskGetSchedulerState_Priv
+ 8048082  8048082        0     1                 MPU_xTaskGetSchedulerState_Unpriv
+ 8048085  8048085       14     1                 MPU_vTaskSetTimeOutState
+ 8048092  8048092        0     1                 MPU_vTaskSetTimeOutState_Priv
+ 8048096  8048096        0     1                 MPU_vTaskSetTimeOutState_Unpriv
+ 8048099  8048099       14     1                 MPU_xTaskCheckForTimeOut
+ 80480a6  80480a6        0     1                 MPU_xTaskCheckForTimeOut_Priv
+ 80480aa  80480aa        0     1                 MPU_xTaskCheckForTimeOut_Unpriv
+ 80480ad  80480ad       14     1                 MPU_xTaskGenericNotifyEntry
+ 80480ba  80480ba        0     1                 MPU_xTaskGenericNotify_Priv
+ 80480be  80480be        0     1                 MPU_xTaskGenericNotify_Unpriv
+ 80480c1  80480c1       14     1                 MPU_xTaskGenericNotifyWaitEntry
+ 80480ce  80480ce        0     1                 MPU_xTaskGenericNotifyWait_Priv
+ 80480d2  80480d2        0     1                 MPU_xTaskGenericNotifyWait_Unpriv
+ 80480d5  80480d5       14     1                 MPU_ulTaskGenericNotifyTake
+ 80480e2  80480e2        0     1                 MPU_ulTaskGenericNotifyTake_Priv
+ 80480e6  80480e6        0     1                 MPU_ulTaskGenericNotifyTake_Unpriv
+ 80480e9  80480e9       14     1                 MPU_xTaskGenericNotifyStateClear
+ 80480f6  80480f6        0     1                 MPU_xTaskGenericNotifyStateClear_Priv
+ 80480fa  80480fa        0     1                 MPU_xTaskGenericNotifyStateClear_Unpriv
+ 80480fd  80480fd       14     1                 MPU_ulTaskGenericNotifyValueClear
+ 804810a  804810a        0     1                 MPU_ulTaskGenericNotifyValueClear_Priv
+ 804810e  804810e        0     1                 MPU_ulTaskGenericNotifyValueClear_Unpriv
+ 8048111  8048111       14     1                 MPU_xQueueGenericSend
+ 804811e  804811e        0     1                 MPU_xQueueGenericSend_Priv
+ 8048122  8048122        0     1                 MPU_xQueueGenericSend_Unpriv
+ 8048125  8048125       14     1                 MPU_uxQueueMessagesWaiting
+ 8048132  8048132        0     1                 MPU_uxQueueMessagesWaiting_Priv
+ 8048136  8048136        0     1                 MPU_uxQueueMessagesWaiting_Unpriv
+ 8048139  8048139       14     1                 MPU_uxQueueSpacesAvailable
+ 8048146  8048146        0     1                 MPU_uxQueueSpacesAvailable_Priv
+ 804814a  804814a        0     1                 MPU_uxQueueSpacesAvailable_Unpriv
+ 804814d  804814d       14     1                 MPU_xQueueReceive
+ 804815a  804815a        0     1                 MPU_xQueueReceive_Priv
+ 804815e  804815e        0     1                 MPU_xQueueReceive_Unpriv
+ 8048161  8048161       14     1                 MPU_xQueuePeek
+ 804816e  804816e        0     1                 MPU_xQueuePeek_Priv
+ 8048172  8048172        0     1                 MPU_xQueuePeek_Unpriv
+ 8048175  8048175       14     1                 MPU_xQueueSemaphoreTake
+ 8048182  8048182        0     1                 MPU_xQueueSemaphoreTake_Priv
+ 8048186  8048186        0     1                 MPU_xQueueSemaphoreTake_Unpriv
+ 8048189  8048189       14     1                 MPU_xQueueGetMutexHolder
+ 8048196  8048196        0     1                 MPU_xQueueGetMutexHolder_Priv
+ 804819a  804819a        0     1                 MPU_xQueueGetMutexHolder_Unpriv
+ 804819d  804819d       14     1                 MPU_xQueueTakeMutexRecursive
+ 80481aa  80481aa        0     1                 MPU_xQueueTakeMutexRecursive_Priv
+ 80481ae  80481ae        0     1                 MPU_xQueueTakeMutexRecursive_Unpriv
+ 80481b1  80481b1       14     1                 MPU_xQueueGiveMutexRecursive
+ 80481be  80481be        0     1                 MPU_xQueueGiveMutexRecursive_Priv
+ 80481c2  80481c2        0     1                 MPU_xQueueGiveMutexRecursive_Unpriv
+ 80481c5  80481c5       14     1                 MPU_vQueueAddToRegistry
+ 80481d2  80481d2        0     1                 MPU_vQueueAddToRegistry_Priv
+ 80481d6  80481d6        0     1                 MPU_vQueueAddToRegistry_Unpriv
+ 80481d9  80481d9       14     1                 MPU_vQueueUnregisterQueue
+ 80481e6  80481e6        0     1                 MPU_vQueueUnregisterQueue_Priv
+ 80481ea  80481ea        0     1                 MPU_vQueueUnregisterQueue_Unpriv
+ 80481ed  80481ed       14     1                 MPU_pcQueueGetName
+ 80481fa  80481fa        0     1                 MPU_pcQueueGetName_Priv
+ 80481fe  80481fe        0     1                 MPU_pcQueueGetName_Unpriv
+ 8048201  8048201       14     1                 MPU_pvTimerGetTimerID
+ 804820e  804820e        0     1                 MPU_pvTimerGetTimerID_Priv
+ 8048212  8048212        0     1                 MPU_pvTimerGetTimerID_Unpriv
+ 8048215  8048215       14     1                 MPU_vTimerSetTimerID
+ 8048222  8048222        0     1                 MPU_vTimerSetTimerID_Priv
+ 8048226  8048226        0     1                 MPU_vTimerSetTimerID_Unpriv
+ 8048229  8048229       14     1                 MPU_xTimerIsTimerActive
+ 8048236  8048236        0     1                 MPU_xTimerIsTimerActive_Priv
+ 804823a  804823a        0     1                 MPU_xTimerIsTimerActive_Unpriv
+ 804823d  804823d       14     1                 MPU_xTimerGetTimerDaemonTaskHandle
+ 804824a  804824a        0     1                 MPU_xTimerGetTimerDaemonTaskHandle_Priv
+ 804824e  804824e        0     1                 MPU_xTimerGetTimerDaemonTaskHandle_Unpriv
+ 8048251  8048251       14     1                 MPU_xTimerGenericCommandFromTaskEntry
+ 804825e  804825e        0     1                 MPU_xTimerGenericCommandFromTask_Priv
+ 8048262  8048262        0     1                 MPU_xTimerGenericCommandFromTask_Unpriv
+ 8048265  8048265       14     1                 MPU_pcTimerGetName
+ 8048272  8048272        0     1                 MPU_pcTimerGetName_Priv
+ 8048276  8048276        0     1                 MPU_pcTimerGetName_Unpriv
+ 8048279  8048279       14     1                 MPU_vTimerSetReloadMode
+ 8048286  8048286        0     1                 MPU_vTimerSetReloadMode_Priv
+ 804828a  804828a        0     1                 MPU_vTimerSetReloadMode_Unpriv
+ 804828d  804828d       14     1                 MPU_xTimerGetReloadMode
+ 804829a  804829a        0     1                 MPU_xTimerGetReloadMode_Priv
+ 804829e  804829e        0     1                 MPU_xTimerGetReloadMode_Unpriv
+ 80482a1  80482a1       14     1                 MPU_uxTimerGetReloadMode
+ 80482ae  80482ae        0     1                 MPU_uxTimerGetReloadMode_Priv
+ 80482b2  80482b2        0     1                 MPU_uxTimerGetReloadMode_Unpriv
+ 80482b5  80482b5       14     1                 MPU_xTimerGetPeriod
+ 80482c2  80482c2        0     1                 MPU_xTimerGetPeriod_Priv
+ 80482c6  80482c6        0     1                 MPU_xTimerGetPeriod_Unpriv
+ 80482c9  80482c9       14     1                 MPU_xTimerGetExpiryTime
+ 80482d6  80482d6        0     1                 MPU_xTimerGetExpiryTime_Priv
+ 80482da  80482da        0     1                 MPU_xTimerGetExpiryTime_Unpriv
+ 80482dd  80482dd       14     1                 MPU_xEventGroupWaitBitsEntry
+ 80482ea  80482ea        0     1                 MPU_xEventGroupWaitBits_Priv
+ 80482ee  80482ee        0     1                 MPU_xEventGroupWaitBits_Unpriv
+ 80482f1  80482f1       14     1                 MPU_xEventGroupClearBits
+ 80482fe  80482fe        0     1                 MPU_xEventGroupClearBits_Priv
+ 8048302  8048302        0     1                 MPU_xEventGroupClearBits_Unpriv
+ 8048305  8048305       14     1                 MPU_xEventGroupSetBits
+ 8048312  8048312        0     1                 MPU_xEventGroupSetBits_Priv
+ 8048316  8048316        0     1                 MPU_xEventGroupSetBits_Unpriv
+ 8048319  8048319       14     1                 MPU_xEventGroupSync
+ 8048326  8048326        0     1                 MPU_xEventGroupSync_Priv
+ 804832a  804832a        0     1                 MPU_xEventGroupSync_Unpriv
+ 804832d  804832d       14     1                 MPU_uxEventGroupGetNumber
+ 804833a  804833a        0     1                 MPU_uxEventGroupGetNumber_Priv
+ 804833e  804833e        0     1                 MPU_uxEventGroupGetNumber_Unpriv
+ 8048341  8048341       14     1                 MPU_vEventGroupSetNumber
+ 804834e  804834e        0     1                 MPU_vEventGroupSetNumber_Priv
+ 8048352  8048352        0     1                 MPU_vEventGroupSetNumber_Unpriv
+ 8048355  8048355       14     1                 MPU_xStreamBufferSend
+ 8048362  8048362        0     1                 MPU_xStreamBufferSend_Priv
+ 8048366  8048366        0     1                 MPU_xStreamBufferSend_Unpriv
+ 8048369  8048369       14     1                 MPU_xStreamBufferReceive
+ 8048376  8048376        0     1                 MPU_xStreamBufferReceive_Priv
+ 804837a  804837a        0     1                 MPU_xStreamBufferReceive_Unpriv
+ 804837d  804837d       14     1                 MPU_xStreamBufferIsFull
+ 804838a  804838a        0     1                 MPU_xStreamBufferIsFull_Priv
+ 804838e  804838e        0     1                 MPU_xStreamBufferIsFull_Unpriv
+ 8048391  8048391       14     1                 MPU_xStreamBufferIsEmpty
+ 804839e  804839e        0     1                 MPU_xStreamBufferIsEmpty_Priv
+ 80483a2  80483a2        0     1                 MPU_xStreamBufferIsEmpty_Unpriv
+ 80483a5  80483a5       14     1                 MPU_xStreamBufferSpacesAvailable
+ 80483b2  80483b2        0     1                 MPU_xStreamBufferSpacesAvailable_Priv
+ 80483b6  80483b6        0     1                 MPU_xStreamBufferSpacesAvailable_Unpriv
+ 80483b9  80483b9       14     1                 MPU_xStreamBufferBytesAvailable
+ 80483c6  80483c6        0     1                 MPU_xStreamBufferBytesAvailable_Priv
+ 80483ca  80483ca        0     1                 MPU_xStreamBufferBytesAvailable_Unpriv
+ 80483cd  80483cd       14     1                 MPU_xStreamBufferSetTriggerLevel
+ 80483da  80483da        0     1                 MPU_xStreamBufferSetTriggerLevel_Priv
+ 80483de  80483de        0     1                 MPU_xStreamBufferSetTriggerLevel_Unpriv
+ 80483e1  80483e1       14     1                 MPU_xStreamBufferNextMessageLengthBytes
+ 80483ee  80483ee        0     1                 MPU_xStreamBufferNextMessageLengthBytes_Priv
+ 80483f2  80483f2        0     1                 MPU_xStreamBufferNextMessageLengthBytes_Unpriv
+ 80483f4  80483f4        c     1         . = ALIGN ( 32 )
+ 8048400  8048400        0     1         __syscalls_flash_end__ = . - 1
+ 8048400  8048400     16f0    32 .text
+ 8048400  8048400        0     1         . = ALIGN ( 32 )
+ 8048400  8048400        0     1         __unprivileged_flash_start__ = .
+ 8048400  8048400       9a     2         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-aeabi_memset-soft.o):(.text)
+ 8048400  8048400        0     1                 $t
+ 8048401  8048401       9a     1                 __aeabi_memset
+ 8048401  8048401       9a     1                 __aeabi_memset4
+ 8048401  8048401       9a     1                 __aeabi_memset8
+ 804849c  804849c        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.text.vPortAllocateSecureContext)
+ 804849c  804849c        0     1                 $t.9
+ 804849d  804849d        4     1                 vPortAllocateSecureContext
+ 80484a0  80484a0       54     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Projects_STM32L562E-DK_Applications_FreeRTOS_FreeRTOS_SecureIOToggle_TrustZone_STM32CubeIDE_NonSecure_Application_Startup_startup_stm32l562qeixq_s.o:(.text.Reset_Handler)
+ 80484a0  80484a0        0     1                 $t.0
+ 80484a1  80484a1       3c     1                 Reset_Handler
+ 80484ac  80484ac        0     1                 CopyDataInit
+ 80484b4  80484b4        0     1                 LoopCopyDataInit
+ 80484c2  80484c2        0     1                 FillZerobss
+ 80484c8  80484c8        0     1                 LoopFillZerobss
+ 80484da  80484da        0     1                 LoopForever
+ 80484dc  80484dc        0     1                 $d.2
+ 80484f4  80484f4        2     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Projects_STM32L562E-DK_Applications_FreeRTOS_FreeRTOS_SecureIOToggle_TrustZone_STM32CubeIDE_NonSecure_Application_Startup_startup_stm32l562qeixq_s.o:(.text.Default_Handler)
+ 80484f4  80484f4        0     1                 Infinite_Loop
+ 80484f4  80484f4        0     1                 $t.1
+ 80484f4  80484f4        2     1                 Default_Handler
+ 80484f5  80484f5        2     1                 NMI_Handler
+ 80484f5  80484f5        2     1                 HardFault_Handler
+ 80484f5  80484f5        2     1                 BusFault_Handler
+ 80484f5  80484f5        2     1                 SecureFault_Handler
+ 80484f5  80484f5        2     1                 DebugMon_Handler
+ 80484f5  80484f5        2     1                 WWDG_IRQHandler
+ 80484f5  80484f5        2     1                 PVD_PVM_IRQHandler
+ 80484f5  80484f5        2     1                 RTC_IRQHandler
+ 80484f5  80484f5        2     1                 RTC_S_IRQHandler
+ 80484f5  80484f5        2     1                 TAMP_IRQHandler
+ 80484f5  80484f5        2     1                 TAMP_S_IRQHandler
+ 80484f5  80484f5        2     1                 FLASH_IRQHandler
+ 80484f5  80484f5        2     1                 FLASH_S_IRQHandler
+ 80484f5  80484f5        2     1                 GTZC_IRQHandler
+ 80484f5  80484f5        2     1                 RCC_IRQHandler
+ 80484f5  80484f5        2     1                 RCC_S_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI0_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI1_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI2_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI3_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI4_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI5_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI6_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI7_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI8_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI9_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI10_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI11_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI12_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI13_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI14_IRQHandler
+ 80484f5  80484f5        2     1                 EXTI15_IRQHandler
+ 80484f5  80484f5        2     1                 DMAMUX1_IRQHandler
+ 80484f5  80484f5        2     1                 DMAMUX1_S_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel1_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel2_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel3_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel4_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel5_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel6_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel7_IRQHandler
+ 80484f5  80484f5        2     1                 DMA1_Channel8_IRQHandler
+ 80484f5  80484f5        2     1                 ADC1_2_IRQHandler
+ 80484f5  80484f5        2     1                 DAC_IRQHandler
+ 80484f5  80484f5        2     1                 FDCAN1_IT0_IRQHandler
+ 80484f5  80484f5        2     1                 FDCAN1_IT1_IRQHandler
+ 80484f5  80484f5        2     1                 TIM1_BRK_IRQHandler
+ 80484f5  80484f5        2     1                 TIM1_UP_IRQHandler
+ 80484f5  80484f5        2     1                 TIM1_TRG_COM_IRQHandler
+ 80484f5  80484f5        2     1                 TIM1_CC_IRQHandler
+ 80484f5  80484f5        2     1                 TIM2_IRQHandler
+ 80484f5  80484f5        2     1                 TIM3_IRQHandler
+ 80484f5  80484f5        2     1                 TIM4_IRQHandler
+ 80484f5  80484f5        2     1                 TIM5_IRQHandler
+ 80484f5  80484f5        2     1                 TIM7_IRQHandler
+ 80484f5  80484f5        2     1                 TIM8_BRK_IRQHandler
+ 80484f5  80484f5        2     1                 TIM8_UP_IRQHandler
+ 80484f5  80484f5        2     1                 TIM8_TRG_COM_IRQHandler
+ 80484f5  80484f5        2     1                 TIM8_CC_IRQHandler
+ 80484f5  80484f5        2     1                 I2C1_EV_IRQHandler
+ 80484f5  80484f5        2     1                 I2C1_ER_IRQHandler
+ 80484f5  80484f5        2     1                 I2C2_EV_IRQHandler
+ 80484f5  80484f5        2     1                 I2C2_ER_IRQHandler
+ 80484f5  80484f5        2     1                 SPI1_IRQHandler
+ 80484f5  80484f5        2     1                 SPI2_IRQHandler
+ 80484f5  80484f5        2     1                 USART1_IRQHandler
+ 80484f5  80484f5        2     1                 USART2_IRQHandler
+ 80484f5  80484f5        2     1                 USART3_IRQHandler
+ 80484f5  80484f5        2     1                 UART4_IRQHandler
+ 80484f5  80484f5        2     1                 UART5_IRQHandler
+ 80484f5  80484f5        2     1                 LPUART1_IRQHandler
+ 80484f5  80484f5        2     1                 LPTIM1_IRQHandler
+ 80484f5  80484f5        2     1                 LPTIM2_IRQHandler
+ 80484f5  80484f5        2     1                 TIM15_IRQHandler
+ 80484f5  80484f5        2     1                 TIM16_IRQHandler
+ 80484f5  80484f5        2     1                 TIM17_IRQHandler
+ 80484f5  80484f5        2     1                 COMP_IRQHandler
+ 80484f5  80484f5        2     1                 USB_FS_IRQHandler
+ 80484f5  80484f5        2     1                 CRS_IRQHandler
+ 80484f5  80484f5        2     1                 FMC_IRQHandler
+ 80484f5  80484f5        2     1                 OCTOSPI1_IRQHandler
+ 80484f5  80484f5        2     1                 SDMMC1_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel1_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel2_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel3_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel4_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel5_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel6_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel7_IRQHandler
+ 80484f5  80484f5        2     1                 DMA2_Channel8_IRQHandler
+ 80484f5  80484f5        2     1                 I2C3_EV_IRQHandler
+ 80484f5  80484f5        2     1                 I2C3_ER_IRQHandler
+ 80484f5  80484f5        2     1                 SAI1_IRQHandler
+ 80484f5  80484f5        2     1                 SAI2_IRQHandler
+ 80484f5  80484f5        2     1                 TSC_IRQHandler
+ 80484f5  80484f5        2     1                 AES_IRQHandler
+ 80484f5  80484f5        2     1                 RNG_IRQHandler
+ 80484f5  80484f5        2     1                 FPU_IRQHandler
+ 80484f5  80484f5        2     1                 HASH_IRQHandler
+ 80484f5  80484f5        2     1                 PKA_IRQHandler
+ 80484f5  80484f5        2     1                 LPTIM3_IRQHandler
+ 80484f5  80484f5        2     1                 SPI3_IRQHandler
+ 80484f5  80484f5        2     1                 I2C4_ER_IRQHandler
+ 80484f5  80484f5        2     1                 I2C4_EV_IRQHandler
+ 80484f5  80484f5        2     1                 DFSDM1_FLT0_IRQHandler
+ 80484f5  80484f5        2     1                 DFSDM1_FLT1_IRQHandler
+ 80484f5  80484f5        2     1                 DFSDM1_FLT2_IRQHandler
+ 80484f5  80484f5        2     1                 UCPD1_IRQHandler
+ 80484f5  80484f5        2     1                 ICACHE_IRQHandler
+ 80484f5  80484f5        2     1                 OTFDEC1_IRQHandler
+ 80484f8  80484f8       48     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-init.o):(.text.__libc_init_array)
+ 80484f8  80484f8        0     1                 $t
+ 80484f9  80484f9       48     1                 __libc_init_array
+ 8048530  8048530        0     1                 $d
+ 8048540  8048540        6     2         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-aeabi_memclr.o):(.text.__aeabi_memclr)
+ 8048540  8048540        0     1                 $t
+ 8048541  8048541        6     1                 __aeabi_memclr
+ 8048541  8048541        6     1                 __aeabi_memclr8
+ 8048541  8048541        6     1                 __aeabi_memclr4
+ 8048546  8048546        4     2         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-aeabi_memcpy.o):(.text.__aeabi_memcpy)
+ 8048546  8048546        0     1                 $t
+ 8048547  8048547        4     1                 __aeabi_memcpy
+ 8048547  8048547        4     1                 __aeabi_memcpy8
+ 8048547  8048547        4     1                 __aeabi_memcpy4
+ 804854a  804854a       1a     2         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-memcpy-stub.o):(.text.memcpy)
+ 804854a  804854a        0     1                 $t
+ 804854b  804854b       1a     1                 memcpy
+ 8048564  8048564       64     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.DFSDM1_FLT3_IRQHandler)
+ 8048564  8048564        0     1                 $t.0
+ 8048565  8048565       64     1                 DFSDM1_FLT3_IRQHandler
+ 80485c8  80485c8       18     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.vPlainTask)
+ 80485c8  80485c8        0     1                 $t.1
+ 80485c9  80485c9       18     1                 vPlainTask
+ 80485e0  80485e0      100     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.vDmaTaskB)
+ 80485e0  80485e0        0     1                 $t.2
+ 80485e1  80485e1      100     1                 vDmaTaskB
+ 80486e0  80486e0      100     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.vDmaTaskA)
+ 80486e0  80486e0        0     1                 $t.3
+ 80486e1  80486e1      100     1                 vDmaTaskA
+ 80487e0  80487e0      1bc     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.App_DmaAttackTests)
+ 80487e0  80487e0        0     1                 $t.4
+ 80487e1  80487e1      1bc     1                 App_DmaAttackTests
+ 804899c  804899c      d4a     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.main)
+ 804899c  804899c        0     1                 $t.5
+ 804899d  804899d      d4a     1                 main
+ 80496e8  80496e8        e     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.SecureFault_Callback)
+ 80496e8  80496e8        0     1                 $t.6
+ 80496e9  80496e9        e     1                 SecureFault_Callback
+ 80496f8  80496f8        e     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.SecureError_Callback)
+ 80496f8  80496f8        0     1                 $t.7
+ 80496f9  80496f9        e     1                 SecureError_Callback
+ 8049708  8049708      11e     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.HAL_InitTick)
+ 8049708  8049708        0     1                 $t.8
+ 8049709  8049709      11e     1                 HAL_InitTick
+ 8049828  8049828        2     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.MemManage_Handler)
+ 8049828  8049828        0     1                 $t.9
+ 8049829  8049829        2     1                 MemManage_Handler
+ 804982c  804982c        2     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.UsageFault_Handler)
+ 804982c  804982c        0     1                 $t.10
+ 804982d  804982d        2     1                 UsageFault_Handler
+ 8049830  8049830       f4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.TIM6_IRQHandler)
+ 8049830  8049830        0     1                 $t.11
+ 8049831  8049831       f4     1                 TIM6_IRQHandler
+ 8049924  8049924        2     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.SystemInit)
+ 8049924  8049924        0     1                 $t.12
+ 8049925  8049925        2     1                 SystemInit
+ 8049928  8049928       c8     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.HAL_RCC_GetHCLKFreq)
+ 8049928  8049928        0     1                 $t.13
+ 8049929  8049929       c8     1                 HAL_RCC_GetHCLKFreq
+ 80499f0  80499f0       3c     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.SysTick_Handler)
+ 80499f0  80499f0        0     1                 $t.14
+ 80499f1  80499f1       3c     1                 SysTick_Handler
+ 8049a2c  8049a2c       36     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.prvTaskExitError)
+ 8049a2c  8049a2c        0     1                 $t.18
+ 8049a2d  8049a2d       36     1                 prvTaskExitError
+ 8049a64  8049a64       4c     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.text.dma_zero_clusters)
+ 8049a64  8049a64        0     1                 $t.23
+ 8049a65  8049a65       4c     1                 dma_zero_clusters
+ 8049ab0  8049ab0       28     4         <internal>:(.text.thunk)
+ 8049ad8  8049ad8        4     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v8-m.main+fp/hard/crti.o:(.init)
+ 8049ad8  8049ad8        0     1                 $t
+ 8049ad9  8049ad9        0     1                 _init
+ 8049adc  8049adc        8     2         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v8-m.main+fp/hard/crtn.o:(.init)
+ 8049adc  8049adc        0     1                 $t
+ 8049ae4  8049ae4        4     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v8-m.main+fp/hard/crti.o:(.fini)
+ 8049ae4  8049ae4        0     1                 $t
+ 8049ae5  8049ae5        0     1                 _fini
+ 8049ae8  8049ae8        8     2         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v8-m.main+fp/hard/crtn.o:(.fini)
+ 8049ae8  8049ae8        0     1                 $t
+ 8049af0  8049af0        0     1         . = ALIGN ( 4 )
+ 8049af0  8049af0        0     1         _etext = .
+ 8049b00  8049b00      360    32 .rodata
+ 8049b00  8049b00        0     1         . = ALIGN ( 32 )
+ 8049b00  8049b00       40     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.rodata.xDmaTaskAParams)
+ 8049b00  8049b00       40     1                 xDmaTaskAParams
+ 8049b40  8049b40       40     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.rodata.xDmaTaskBParams)
+ 8049b40  8049b40       40     1                 xDmaTaskBParams
+ 8049b80  8049b80       40     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.rodata.xPlainTaskParams)
+ 8049b80  8049b80       40     1                 xPlainTaskParams
+ 8049bc0  8049bc0       2e     1         <internal>:(.rodata.str1.1)
+ 8049c00  8049c00      200    32         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.rodata.ulLookupTable)
+ 8049c00  8049c00      200     1                 ulLookupTable
+ 8049e00  8049e00       10     1         <internal>:(.rodata.cst16)
+ 8049e10  8049e10        8     1         <internal>:(.rodata.cst8)
+ 8049e18  8049e18       40     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.rodata.MSIRangeTable)
+ 8049e18  8049e18       40     1                 MSIRangeTable
+ 8049e58  8049e58        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.rodata.uxTopUsedPriority)
+ 8049e58  8049e58        4     1                 uxTopUsedPriority
+ 8049e5c  8049e5c        4     1         . = ALIGN ( 32 )
+ 8049e60  8049e60        0     1         __unprivileged_flash_end__ = . - 1
+ 8049e60  8049e60        0     1 .ARM.extab
+ 8049e60  8049e60        0     1         . = ALIGN ( 8 )
+ 8049e60  8049e60        0     1         . = ALIGN ( 8 )
+ 8049e60  8049e60       48     4 .ARM
+ 8049e60  8049e60        0     1         . = ALIGN ( 8 )
+ 8049e60  8049e60        0     1         __exidx_start = .
+ 8049e60  8049e60       48     4         <internal>:(.ARM.exidx)
+ 8049ea8  8049ea8        0     1         __exidx_end = .
+ 8049ea8  8049ea8        0     1         . = ALIGN ( 8 )
+ 8049ea8  8049ea8        0     1 .preinit_array
+ 8049ea8  8049ea8        0     1         . = ALIGN ( 8 )
+ 8049ea8  8049ea8        0     1         PROVIDE_HIDDEN ( __preinit_array_start = . )
+ 8049ea8  8049ea8        0     1         PROVIDE_HIDDEN ( __preinit_array_end = . )
+ 8049ea8  8049ea8        0     1         . = ALIGN ( 8 )
+ 8049ea8  8049ea8        0     1 .init_array
+ 8049ea8  8049ea8        0     1         . = ALIGN ( 8 )
+ 8049ea8  8049ea8        0     1         PROVIDE_HIDDEN ( __init_array_start = . )
+ 8049ea8  8049ea8        0     1         PROVIDE_HIDDEN ( __init_array_end = . )
+ 8049ea8  8049ea8        0     1         . = ALIGN ( 8 )
+ 8049ea8  8049ea8        0     1 .fini_array
+ 8049ea8  8049ea8        0     1         . = ALIGN ( 8 )
+ 8049ea8  8049ea8        0     1         . = ALIGN ( 8 )
+20018000 20018000      400   256 .dma_c0
+20018000 20018000        0     1         __dmac0_pre_start = .
+20018000 20018000       70     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.htim6)
+20018000 20018000       70     1                 htim6
+20018070 20018070        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.KernelState)
+20018070 20018070        4     1                 KernelState
+20018074 20018074        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.s_dmaChannelMutex)
+20018074 20018074        4     1                 s_dmaChannelMutex
+20018078 20018078        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.s_dmaStatusWord)
+20018078 20018078        4     1                 s_dmaStatusWord
+2001807c 2001807c        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.ulMaxPRIGROUPValue)
+2001807c 2001807c        4     1                 ulMaxPRIGROUPValue
+20018080 20018080        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.uwTick)
+20018080 20018080        4     1                 uwTick
+20018084 20018084        1     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.ucMaxSysCallPriority)
+20018084 20018084        1     1                 ucMaxSysCallPriority
+20018085 20018085        0     1         __dmac0_pre_end = .
+20018085 20018085       1b     1         . = __dmac0_pre_start + 0xa0
+200180a0 200180a0        0     1         __dmac0_obj = .
+200180a0 200180a0      160    32         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.dma.h.vDmaTaskA)
+200180a0 200180a0      160     1                 s_taskA
+20018200 20018200        0     1         __dmac0_start = __dmac0_obj + 0x60
+20018200 20018200      100     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.dma.t.vDmaTaskA)
+20018200 20018200      100     1                 s_testShift
+20018300 20018300        0     1         __dmac0_fill = .
+20018300 20018300        0     1         . = __dmac0_start + 0x200
+20018300 20018300        0     1         __dmac0_end = .
+20018300 20018300      100     1         . = . + 0x100
+20018400 20018400        0     1         __dmac0_guard_end = .
+20018400 20018400        0     1 
+20018400 20018400        0     1 
+20018400 20018400        0     1 
+20018400 20018400        0     1 
+20018400 20018400        0     1 
+20018400 20018400        0     1 
+20018400 20018400      300   256 .dma_c1
+20018400 20018400        0     1         __dmac1_pre_start = .
+20018400 20018400       60    32         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.s_privB)
+20018400 20018400       60     1                 s_privB
+20018460 20018460        0     1         __dmac1_pre_end = .
+20018460 20018460       60     1         . = __dmac1_pre_start + 0xc0
+200184c0 200184c0        0     1         __dmac1_obj = .
+200184c0 200184c0        0     1         __dmac1_start = .
+200184c0 200184c0      100     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.dma.t.vDmaTaskB)
+200184c0 200184c0      100     1                 s_dmaDstB
+200185c0 200185c0        0     1         __dmac1_fill = .
+200185c0 200185c0        0     1         . = __dmac1_start + 0x100
+200185c0 200185c0        0     1         __dmac1_shr = .
+200185c0 200185c0       40     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.dma.x.vDmaTaskB)
+200185c0 200185c0       40     1                 s_dmaShared
+20018600 20018600        0     1         __dmac1_shr_fill = .
+20018600 20018600        0     1         . = __dmac1_start + 0x140
+20018600 20018600        0     1         __dmac1_end = .
+20018600 20018600      100     1         . = . + 0x100
+20018700 20018700        0     1         __dmac1_guard_end = .
+20018700 20018700        0     1 
+20018700 20018700        0     1 
+20018700 20018700        0     1 
+20018700 20018700        0     1 
+20018700 20018700        0     1 
+20018700 20018700        0     1 
+20018700 20018700        0     1 
+ 8049ea8  8049ea8       10     4 .dma_zero_table
+ 8049ea8  8049ea8        0     1         __dma_zero_table_start = .
+ 8049ea8  8049ea8        4     1         LONG ( __dmac0_pre_start )
+ 8049eac  8049eac        4     1         LONG ( __dmac0_end )
+ 8049eb0  8049eb0        4     1         LONG ( __dmac1_pre_start )
+ 8049eb4  8049eb4        4     1         LONG ( __dmac1_end )
+ 8049eb8  8049eb8        0     1         __dma_zero_table_end = .
+ 8049eb8  8049eb8        0     1 _sidata = LOADADDR ( .data )
+20018700  8049ec0     27e8    32 .data
+20018700  8049ec0        0     1         _sdata = .
+20018700  8049ec0        0     1         __privileged_sram_start__ = .
+20018700  8049ec0     26bc     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(privileged_data)
+20018700  8049ec0       78     1                 xKernelObjectPool
+20018778  8049f38        4     1                 xSecureContext
+2001877c  8049f3c        4     1                 ulCriticalNesting
+20018780  8049f40        1     1                 xSchedulerRunning
+20018784  8049f44        4     1                 pxEnd
+20018788  8049f48        4     1                 xFreeBytesRemaining
+2001878c  8049f4c        8     1                 xStart
+20018794  8049f54     2000     1                 ucHeap
+2001a794  804bf54        4     1                 xMinimumEverFreeBytesRemaining
+2001a798  804bf58        4     1                 xNumberOfSuccessfulAllocations
+2001a79c  804bf5c        4     1                 xNumberOfSuccessfulFrees
+2001a7a0  804bf60       40     1                 xQueueRegistry
+2001a7e0  804bfa0        4     1                 pxCurrentTCB
+2001a7e4  804bfa4        4     1                 uxTaskNumber
+2001a7e8  804bfa8        4     1                 xSchedulerRunning.123
+2001a7ec  804bfac       14     1                 xTasksWaitingTermination
+2001a800  804bfc0        4     1                 uxDeletedTasksWaitingCleanUp
+2001a804  804bfc4        4     1                 uxCurrentNumberOfTasks
+2001a808  804bfc8        4     1                 uxSchedulerSuspended
+2001a80c  804bfcc        4     1                 xTickCount
+2001a810  804bfd0        4     1                 pxDelayedTaskList
+2001a814  804bfd4        4     1                 pxOverflowDelayedTaskList
+2001a818  804bfd8       14     1                 xPendingReadyList
+2001a82c  804bfec       14     1                 xSuspendedTaskList
+2001a840  804c000      460     1                 pxReadyTasksLists
+2001aca0  804c460        4     1                 uxTopReadyPriority
+2001aca4  804c464        4     1                 xYieldPendings
+2001aca8  804c468        4     1                 xNextTaskUnblockTime
+2001acac  804c46c        4     1                 xIdleTaskHandles.0
+2001acb0  804c470        4     1                 xPendedTicks
+2001acb4  804c474        4     1                 xNumOfOverflows
+2001acb8  804c478       14     1                 xDelayedTaskList1
+2001accc  804c48c       14     1                 xDelayedTaskList2
+2001ace0  804c4a0        4     1                 xTimerQueue
+2001ace4  804c4a4        4     1                 xTimerTaskHandle
+2001ace8  804c4a8        4     1                 pxCurrentTimerList
+2001acec  804c4ac        4     1                 pxOverflowTimerList
+2001acf0  804c4b0        4     1                 prvSampleTimeNow.xLastTime
+2001acf4  804c4b4       14     1                 xActiveTimerList1
+2001ad08  804c4c8       14     1                 xActiveTimerList2
+2001ad1c  804c4dc       50     1                 prvCheckForValidListAndQueue.xStaticTimerQueue
+2001ad6c  804c52c       50     1                 prvCheckForValidListAndQueue.ucStaticTimerQueueStorage
+2001adbc  804c57c      118     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(privileged_data)
+2001adbc  804c57c      118     1                 uxSystemCallImplementations
+2001aed4  804c694        c     1         . = ALIGN ( 32 )
+2001aee0  804c6a0        0     1         __privileged_sram_end__ = . - 1
+2001aee0  804c6a0        4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.data.SystemCoreClock)
+2001aee0  804c6a0        4     1                 SystemCoreClock
+2001aee4  804c6a4        4     1         . = ALIGN ( 8 )
+2001aee8  804c6a8        0     1         _edata = .
+2001aee8  804c6a8        0     1 . = ALIGN ( 8 )
+2001af00 2001af00     23f0    32 .bss
+2001af00 2001af00        0     1         _sbss = .
+2001af00 2001af00        0     1         __bss_start__ = _sbss
+2001af00 2001af00      400    32         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.xDmaTaskAStack)
+2001af00 2001af00      400     1                 xDmaTaskAStack
+2001b300 2001b300      400    32         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.xDmaTaskBStack)
+2001b300 2001b300      400     1                 xDmaTaskBStack
+2001b700 2001b700      400    32         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.xPlainTaskStack)
+2001b700 2001b700      400     1                 xPlainTaskStack
+2001bb00 2001bb00      100    32         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.ucPrivateBuffer)
+2001bb00 2001bb00      100     1                 ucPrivateBuffer
+2001bc00 2001bc00      378     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.vApplicationGetIdleTaskMemory.Idle_TCB)
+2001bc00 2001bc00      378     1                 vApplicationGetIdleTaskMemory.Idle_TCB
+2001bf78 2001bf78      800     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.vApplicationGetIdleTaskMemory.Idle_Stack)
+2001bf78 2001bf78      800     1                 vApplicationGetIdleTaskMemory.Idle_Stack
+2001c778 2001c778      378     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.vApplicationGetTimerTaskMemory.Timer_TCB)
+2001c778 2001c778      378     1                 vApplicationGetTimerTaskMemory.Timer_TCB
+2001caf0 2001caf0      800     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.bss.vApplicationGetTimerTaskMemory.Timer_Stack)
+2001caf0 2001caf0      800     1                 vApplicationGetTimerTaskMemory.Timer_Stack
+2001d2f0 2001d2f0        0     1         . = ALIGN ( 8 )
+2001d2f0 2001d2f0        0     1         _ebss = .
+2001d2f0 2001d2f0        0     1         __bss_end__ = _ebss
+2001d2f0 2001d2f0      600     1 ._user_heap_stack
+2001d2f0 2001d2f0        0     1         . = ALIGN ( 8 )
+2001d2f0 2001d2f0        0     1         PROVIDE ( _end = . )
+2001d2f0 2001d2f0      200     1         . = . + _Min_Heap_Size
+2001d4f0 2001d4f0      400     1         . = . + _Min_Stack_Size
+2001d8f0 2001d8f0        0     1         . = ALIGN ( 8 )
+ 804c6a8  804c6a8        0     1 .guard_table
+ 804c6a8  804c6a8        0     1         . = ALIGN ( 4 )
+ 804c6a8  804c6a8        0     1         __guard_table_start__ = .
+ 804c6a8  804c6a8        0     1         . = ALIGN ( 4 )
+ 804c6a8  804c6a8        0     1         __guard_table_end__ = .
+       0        0       26     1 .ARM.attributes
+       0        0       26     1         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v8-m.main+fp/hard/crti.o:(.ARM.attributes)
+       0        0      d16     1 .debug_abbrev
+       0        0       c2     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_mpu_wrappers_v2_asm_c.o:(.debug_abbrev)
+      c2       c2       79     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.debug_abbrev)
+     13b      13b      bdb     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_abbrev)
+       0        0    11d87     1 .debug_info
+       0        0      424     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_mpu_wrappers_v2_asm_c.o:(.debug_info)
+     424      424       ce     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.debug_info)
+     4f2      4f2    11895     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_info)
+       0        0     1ef8     1 .debug_str_offsets
+       0        0      15c     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_mpu_wrappers_v2_asm_c.o:(.debug_str_offsets)
+     15c      15c       54     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.debug_str_offsets)
+     1b0      1b0     1d48     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_str_offsets)
+       0        0    18675     1 .debug_str
+       0        0    18675     1         <internal>:(.debug_str)
+       0        0      9ec     1 .debug_addr
+       0        0       ec     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_mpu_wrappers_v2_asm_c.o:(.debug_addr)
+      ec       ec       34     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.debug_addr)
+     120      120      8cc     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_addr)
+       0        0       3f     1 .comment
+       0        0       3f     1         <internal>:(.comment)
+       0        0     13b8     4 .debug_frame
+       0        0      3a4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_mpu_wrappers_v2_asm_c.o:(.debug_frame)
+     3a4      3a4       c4     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.debug_frame)
+     468      468       20     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-errno.o):(.debug_frame)
+     488      488       2c     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-init.o):(.debug_frame)
+     4b4      4b4       20     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-aeabi_memclr.o):(.debug_frame)
+     4d4      4d4       34     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-aeabi_memset-soft.o):(.debug_frame)
+     508      508       20     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-aeabi_memcpy.o):(.debug_frame)
+     528      528       28     4         /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard/libc_nano.a(libc_a-memcpy-stub.o):(.debug_frame)
+     550      550      e68     4         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_frame)
+       0        0     9cbf     1 .debug_line
+       0        0      220     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_mpu_wrappers_v2_asm_c.o:(.debug_line)
+     220      220      144     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.debug_line)
+     364      364     995b     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_line)
+       0        0     21e0     1 .debug_line_str
+       0        0     21e0     1         <internal>:(.debug_line_str)
+       0        0     2161     1 .debug_rnglists
+       0        0       2f     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/obj/Middlewares_Third_Party_FreeRTOS_Source_portable_GCC_ARM_CM33_non_secure_portasm_c.o:(.debug_rnglists)
+      2f       2f     2132     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_rnglists)
+       0        0     a698     1 .debug_loclists
+       0        0     a698     1         /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf.lto.o:(.debug_loclists)
+       0        0     2900     4 .symtab
+       0        0     2900     4         <internal>:(.symtab)
+       0        0      197     1 .shstrtab
+       0        0      197     1         <internal>:(.shstrtab)
+       0        0     36e0     1 .strtab
+       0        0     36e0     1         <internal>:(.strtab)

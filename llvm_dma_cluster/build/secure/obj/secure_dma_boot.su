@@ -1,0 +1,3 @@
+/home/sysop/dma-tz/llvm_dma_cluster/secure/secure_dma_boot.c:20:17:prvMaxTags	16	static
+/home/sysop/dma-tz/llvm_dma_cluster/secure/secure_dma_boot.c:26:13:prvSetTag	24	static
+/home/sysop/dma-tz/llvm_dma_cluster/secure/secure_dma_boot.c:39:5:dma_boot_config	232	static,ignoring_inline_asm

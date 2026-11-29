@@ -1,0 +1,37 @@
+add symbol table from file "/home/sysop/dma-tz/llvm_dma_cluster/build/ns/ns.elf"
+0x08046d9e in prvIdleTask (pvParameters=<optimized out>) at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:5958
+5958	            if( listCURRENT_LIST_LENGTH( &( pxReadyTasksLists[ tskIDLE_PRIORITY ] ) ) > ( UBaseType_t ) configNUMBER_OF_CORES )
+STM32 Successfully completed reset operation (System reset)
+
+=== 4c. shared buffer write guard (Task A -> s_dmaShared, guard B)
+Hardware assisted breakpoint 1 at 0xc000f20: file /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c, line 446.
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x0c000f20 in SECURE_dma_m2m_start_svc (src_buf=0x8bf0205, dst_buf=0x200184c0 <s_dmaShared>, len=536970439) at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c:446
+446	    __asm volatile (
+$1 = 0x200184c0
+$2 = 0x260ca
+0x20018600 <xKernelObjectPool>:	0x200186a0	0x00000001	0x00000000	0x200186f8
+0x30018500 <g_tzic_log1>:	0x00000000	0x00000000	0x00000000	0x00000000
+
+Program received signal SIGINT, Interrupt.
+prvIdleTask (pvParameters=<optimized out>) at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:5958
+5958	            if( listCURRENT_LIST_LENGTH( &( pxReadyTasksLists[ tskIDLE_PRIORITY ] ) ) > ( UBaseType_t ) configNUMBER_OF_CORES )
+
+--- after
+$3 = 0x0
+$4 = 0x260ca
+0x20018600 <xKernelObjectPool>:	0x200186a0	0x00000001	0x00000000	0x200186f8
+0x30018500 <g_tzic_log1>:	0x00000001	0x00000001	0x00000001	0x00000010
+$5 = 0 '\000'
+$6 = {dmaMutex = 0x1, hTask = 0x2, dmaPending = 0x0, dmaDone = 0x1, dmaStatus = 0x0}
+$7 = {dmaMutex = 0x1, hTask = 0x3, dmaPending = 0x0, dmaDone = 0x1, dmaStatus = 0x0}
+$8 = 7
+$9 = 5
+$10 = {0, -1, -1, -1, -1, -1, -2, -1}
+
+--- TZIC log (guard 안 Secure 객체)
+$11 = {total = 0x1, other = 0x0}
+$12 = {count = 0x0, ev = {{seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}}}
+$13 = {count = 0x1, ev = {{seq = 0x1, dir = 0x1, sr3 = 0x10, ccr = 0x260cb, cndtr = 0x10c, cpar = 0x8040000, cmar = 0x200184c0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}}}
+[Inferior 1 (Remote target) detached]

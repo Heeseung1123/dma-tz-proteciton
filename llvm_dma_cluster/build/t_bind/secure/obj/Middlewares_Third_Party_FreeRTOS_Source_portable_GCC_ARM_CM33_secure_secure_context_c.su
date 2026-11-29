@@ -1,0 +1,7 @@
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c:101:17:ulGetSecureContext	24	static
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c:129:13:vReturnSecureContext	16	static
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c:138:36:SecureContext_Init	16	static,ignoring_inline_asm
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c:183:57:SecureContext_AllocateContext	48	static,ignoring_inline_asm
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c:293:36:SecureContext_FreeContext	32	static,ignoring_inline_asm
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c:334:36:SecureContext_LoadContext	24	static,ignoring_inline_asm
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_context.c:357:36:SecureContext_SaveContext	24	static,ignoring_inline_asm

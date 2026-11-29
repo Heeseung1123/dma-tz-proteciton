@@ -1,0 +1,34 @@
+0x08046d12 in ?? ()
+Loading section .isr_vector, size 0x1f8 lma 0xc000000
+Loading section .text, size 0x2fd8 lma 0xc0001f8
+Loading section .rodata, size 0x90 lma 0xc0031d0
+Loading section .init_array, size 0x8 lma 0xc003260
+Loading section .fini_array, size 0x8 lma 0xc003268
+Loading section .data, size 0x20 lma 0xc003270
+Loading section .gbind_zero_table, size 0x8 lma 0xc003290
+Loading section .gnu.sgstubs, size 0x80 lma 0xc03e000
+Start address 0x0c003108, load size 13080
+Transfer rate: 15 KB/sec, 1635 bytes/write.
+Loading section ._user_heap_stack, size 0x600 lma 0x2001d2f0
+Loading section .isr_vector, size 0x1f8 lma 0x8040000
+Loading section .dma_manifest, size 0xac lma 0x8040400
+Loading section .privileged_functions, size 0x7ac0 lma 0x80404c0
+Loading section .freertos_system_calls, size 0x480 lma 0x8047f80
+Loading section .text, size 0x16f0 lma 0x8048400
+Loading section .rodata, size 0x360 lma 0x8049b00
+Loading section .ARM, size 0x48 lma 0x8049e60
+Loading section .dma_zero_table, size 0x10 lma 0x8049ea8
+Loading section .data, size 0x27e8 lma 0x8049ec0
+Start address 0x080484a0, load size 51828
+Transfer rate: 23 KB/sec, 4711 bytes/write.
+STM32 Successfully completed reset operation (System reset)
+Hardware assisted breakpoint 1 at 0xc000790: file /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/main.c, line 336.
+Hardware assisted breakpoint 2 at 0xc000602: file /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/main.c, line 202.
+
+Breakpoint 1, Error_Handler () at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/main.c:336
+336	  while(1) 
+#0  Error_Handler () at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/main.c:336
+#1  0x0c0005c0 in main () at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/main.c:175
+$1 = -7
+0x30018100:	0x00000000	0x00000000	0x00000000	0x00000000
+[Inferior 1 (Remote target) detached]

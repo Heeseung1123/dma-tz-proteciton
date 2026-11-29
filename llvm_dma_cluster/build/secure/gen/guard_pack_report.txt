@@ -1,0 +1,4 @@
+guard 블록 2 개 사용 2 개
+  guard @0x30018200 : g_tzic_log0(116) g_tzic_sum(8)   124/256 B
+  guard @0x30018500 : g_tzic_log1(116)   116/256 B
+Secure RAM 에서 guard 로 옮긴 총량: 240 B

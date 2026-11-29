@@ -1,0 +1,138 @@
+{
+  "clusters": [
+    {
+      "body_bound": 256,
+      "buffers": [
+        {
+          "align": 32,
+          "forced": "",
+          "head": 96,
+          "hosted": false,
+          "name": "s_taskA",
+          "section": ".dma.h.vDmaTaskA",
+          "sites": [
+            "src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/NonSecure/Src/app_freertos.c:194 <- app_freertos.c:205 <- app_freertos.c:258"
+          ],
+          "size": 352,
+          "users": [
+            "vDmaTaskA"
+          ]
+        }
+      ],
+      "bytes_bound": 352,
+      "head": 96,
+      "head_buffer": "s_taskA",
+      "head_section": ".dma.h.vDmaTaskA",
+      "hosted_bound": 0,
+      "hosted_owners": [],
+      "hosted_section": ".dma.x.vDmaTaskA",
+      "id": "t.vDmaTaskA",
+      "kind": "task",
+      "owners": [
+        "vDmaTaskA"
+      ],
+      "section": ".dma.t.vDmaTaskA"
+    },
+    {
+      "body_bound": 288,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "s_dmaDstB",
+          "section": ".dma.t.vDmaTaskB",
+          "sites": [
+            "src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/NonSecure/Src/app_freertos.c:194 <- app_freertos.c:205 <- app_freertos.c:281"
+          ],
+          "size": 256,
+          "users": [
+            "vDmaTaskB"
+          ]
+        },
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": true,
+          "name": "s_dmaShared",
+          "section": ".dma.x.vDmaTaskB",
+          "sites": [
+            "src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/NonSecure/Src/app_freertos.c:194 <- app_freertos.c:205 <- app_freertos.c:261",
+            "src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/NonSecure/Src/app_freertos.c:194 <- app_freertos.c:205 <- app_freertos.c:284"
+          ],
+          "size": 64,
+          "users": [
+            "vDmaTaskA",
+            "vDmaTaskB"
+          ]
+        },
+        {
+          "align": 1,
+          "forced": "vDmaTaskB",
+          "head": 0,
+          "hosted": false,
+          "name": "s_testOvr",
+          "section": ".dma.t.vDmaTaskB",
+          "sites": [
+            "src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/NonSecure/Src/app_freertos.c:194 <- app_freertos.c:205 <- app_freertos.c:264"
+          ],
+          "size": 32,
+          "users": [
+            "vDmaTaskA"
+          ]
+        }
+      ],
+      "bytes_bound": 352,
+      "head": 0,
+      "head_buffer": "",
+      "head_section": ".dma.h.vDmaTaskB",
+      "hosted_bound": 64,
+      "hosted_owners": [
+        "vDmaTaskA"
+      ],
+      "hosted_section": ".dma.x.vDmaTaskB",
+      "id": "t.vDmaTaskB",
+      "kind": "task",
+      "owners": [
+        "vDmaTaskB"
+      ],
+      "section": ".dma.t.vDmaTaskB"
+    }
+  ],
+  "diagnostics": [
+    {
+      "func": "",
+      "kind": "annotate-override",
+      "loc": "",
+      "msg": "s_testOvr: 자동 판정 owner {vDmaTaskA} 를 annotate 로 덮어씀 → 다른 태스크의 NS-MPU 에는 넣지 않음",
+      "severity": "warning",
+      "task": "vDmaTaskB"
+    },
+    {
+      "func": "",
+      "kind": "struct-field",
+      "loc": "",
+      "msg": "s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치",
+      "severity": "warning",
+      "task": "vDmaTaskA"
+    }
+  ],
+  "errors": 0,
+  "tasks": {
+    "prvTimerTask": {
+      "entry": "prvTimerTask"
+    },
+    "vDmaTaskA": {
+      "entry": "vDmaTaskA"
+    },
+    "vDmaTaskB": {
+      "entry": "vDmaTaskB"
+    },
+    "vPlainTask": {
+      "entry": "vPlainTask"
+    }
+  },
+  "version": 1
+}

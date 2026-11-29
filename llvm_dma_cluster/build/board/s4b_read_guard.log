@@ -1,0 +1,26 @@
+add symbol table from file "/home/sysop/dma-tz/llvm_dma_cluster/build/ns/ns.elf"
+prvIdleTask (pvParameters=<optimized out>) at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:5958
+5958	            if( listCURRENT_LIST_LENGTH( &( pxReadyTasksLists[ tskIDLE_PRIORITY ] ) ) > ( UBaseType_t ) configNUMBER_OF_CORES )
+STM32 Successfully completed reset operation (System reset)
+Hardware assisted breakpoint 1 at 0xc000f20: file /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c, line 446.
+
+Breakpoint 1, 0x0c000f20 in SECURE_dma_m2m_start_svc (src_buf=0x8bf0204, dst_buf=0x20018100 <s_taskA+96>, len=536969479) at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c:446
+446	    __asm volatile (
+$1 = 0
+0x30018200 <g_tzic_log0>:	0x00000000	0x00000000	0x00000000	0x00000000
+
+Program received signal SIGINT, Interrupt.
+0x08046d18 in prvCheckTasksWaitingTermination () at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:6217
+6217	        while( uxDeletedTasksWaitingCleanUp > ( UBaseType_t ) 0U )
+end: CCR=000260ca CNDTR=00000000 ISR=00000000 SR3=00000000 CPAR=200180ac
+0x20018100 <s_taskA+96>:	0x03020100	0x07060504	0xdead0000	0xdeadbeef
+$2 = 0 '\000'
+$3 = {dmaMutex = 0x1, hTask = 0x2, dmaPending = 0x0, dmaDone = 0x1, dmaStatus = 0x0}
+$4 = 3
+$5 = {-2, -1, -1, -1, -1, -1, 0, -1}
+
+--- TZIC log (guard 안 Secure 객체)
+$6 = {total = 0x1, other = 0x0}
+$7 = {count = 0x1, ev = {{seq = 0x1, dir = 0x2, sr3 = 0x10, ccr = 0x260cb, cndtr = 0x6, cpar = 0x20018200, cmar = 0x20018100}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}}}
+$8 = {count = 0x0, ev = {{seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}}}
+[Inferior 1 (Remote target) detached]

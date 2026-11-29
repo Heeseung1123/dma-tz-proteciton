@@ -1,0 +1,23 @@
+== 1) 컴파일 (pass 1)
+== 2) 1차 링크
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+[dma-cluster] warning struct-field (vDmaTaskA) : s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치
+== 3) 생성기
+[gen] warning struct-field        s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치
+[gen] c0 t.vDmaTaskA          owners=vDmaTaskA                bound   608 B → head  96 + cap   512 B (+guard 256), 앞 칸 160 B
+[gen]    앞 칸 NS 데이터 133/160 B: htim6, KernelState, s_dmaChannelMutex, s_dmaStatusWord, ulMaxPRIGROUPValue, uwTick, ucMaxSysCallPriority
+[gen] c1 t.vDmaTaskB          owners=vDmaTaskB                bound   320 B → head   0 + cap   320 B (+guard 256), 앞 칸 192 B
+[gen]    끝 공유 버퍼 64 B (guard 바로 앞), 추가 NS-MPU region: vDmaTaskA
+[gen]    앞 칸 NS 데이터 96/192 B: s_privB
+[gen] cluster 2 개 생성 → /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/gen
+== 4) dma_regions.h 사용 파일 재컴파일 + manifest
+== 5) 2차 링크
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+[dma-cluster] warning struct-field (vDmaTaskA) : s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치
+== 6) 검증
+c0 t.vDmaTaskA          cluster [0x20018100,0x20018300) guard [0x20018300,0x20018400)
+c1 t.vDmaTaskB          cluster [0x200184c0,0x20018600) guard [0x20018600,0x20018700)
+cluster 안 미사용 0 B (256 B 올림), guard 512 B
+manifest @ 0x8040400: count=2
+OK
+완료: /home/sysop/dma-tz/llvm_dma_cluster/build/t_stale/ns/ns.elf

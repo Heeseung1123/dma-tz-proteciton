@@ -1,0 +1,6 @@
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.c:147:13:prvHeapInit	24	static
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.c:192:13:prvInsertBlockIntoFreeList	24	static
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.c:255:8:pvPortMalloc	40	static,ignoring_inline_asm
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.c:427:6:vPortFree	24	static,ignoring_inline_asm
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.c:475:8:xPortGetFreeHeapSize	4	static
+/home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/secure/secure_heap.c:481:8:xPortGetMinimumEverFreeHeapSize	4	static

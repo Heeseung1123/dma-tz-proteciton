@@ -1,0 +1,16 @@
+0c03e000 A SecureInit_DePrioritizeNSExceptions
+0c03e008 A SECURE_dma_m2m_start_table
+0c03e010 A SECURE_SystemCoreClockUpdate
+0c03e018 A SECURE_dma_m2m_start
+0c03e020 A SecureContext_AllocateContext
+0c03e028 A SECURE_dma_m2m_start_svc
+0c03e030 A SECURE_nop3
+0c03e038 A SECURE_LEDToggle
+0c03e040 A SecureContext_Init
+0c03e048 A SecureContext_LoadContext
+0c03e050 A SECURE_RegisterCallback
+0c03e058 A SECURE_dma_m2m_start_asm
+0c03e060 A SecureContext_SaveContext
+0c03e068 A SecureInit_EnableNSFPUAccess
+0c03e070 A SECURE_dma_m2m_init
+0c03e078 A SecureContext_FreeContext

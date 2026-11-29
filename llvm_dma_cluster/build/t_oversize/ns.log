@@ -1,0 +1,9 @@
+== 1) 컴파일 (pass 1)
+== 2) 1차 링크
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+[dma-cluster] warning struct-field (vDmaTaskA) : s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치
+ld.lld: error: section '.dma_all' will not fit in region 'RAM': overflowed by 33440 bytes
+ld.lld: error: section '.data' will not fit in region 'RAM': overflowed by 43656 bytes
+ld.lld: error: section '.bss' will not fit in region 'RAM': overflowed by 53136 bytes
+ld.lld: error: section '._user_heap_stack' will not fit in region 'RAM': overflowed by 54672 bytes
+clang: error: ld.lld command failed with exit code 1 (use -v to see invocation)

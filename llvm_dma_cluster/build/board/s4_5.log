@@ -1,0 +1,75 @@
+add symbol table from file "/home/sysop/dma-tz/llvm_dma_cluster/build/ns/ns.elf"
+prvIdleTask (pvParameters=<optimized out>) at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:5958
+5958	            if( listCURRENT_LIST_LENGTH( &( pxReadyTasksLists[ tskIDLE_PRIORITY ] ) ) > ( UBaseType_t ) configNUMBER_OF_CORES )
+STM32 Successfully completed reset operation (System reset)
+
+=== 5. SVC path
+Hardware assisted breakpoint 1 at 0xc000ec6: file /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c, line 446.
+
+Breakpoint 1, SECURE_dma_m2m_start_svc (src_buf=0x200180ac <s_taskA+12>, dst_buf=0x20018100 <s_taskA+96>, len=8) at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c:446
+446	    __asm volatile (
+$1 = 0xb
+msp            0x30017f58          0x30017f58
+psp            0x0                 0x0
+msp_s          0x30017f58          0x30017f58
+psp_s          0x0                 0x0
+msp_ns         0x2002ff90          0x2002ff90
+psp_ns         0x2001b1b8          0x2001b1b8 <xDmaTaskAStack+952>
+#0  SECURE_dma_m2m_start_svc (src_buf=0x200180ac <s_taskA+12>, dst_buf=0x20018100 <s_taskA+96>, len=8) at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c:446
+#1  0x080406e8 in SVC_Handler () at /home/sysop/dma-tz/llvm_dma_cluster/src/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/non_secure/portasm.c:554
+Backtrace stopped: previous frame identical to this frame (corrupt stack?)
+
+Program received signal SIGINT, Interrupt.
+0x08046d9e in prvIdleTask (pvParameters=<optimized out>) at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:5958
+5958	            if( listCURRENT_LIST_LENGTH( &( pxReadyTasksLists[ tskIDLE_PRIORITY ] ) ) > ( UBaseType_t ) configNUMBER_OF_CORES )
+$2 = 0x0
+$3 = 0x0
+$4 = 7
+
+=== 4. write guard
+Hardware assisted breakpoint 2 at 0xc000f20: file /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c, line 446.
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 2, 0x0c000f20 in SECURE_dma_m2m_start_svc (src_buf=0x8bf0204, dst_buf=0x20018100 <s_taskA+96>, len=536969479) at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/secure_nsc.c:446
+446	    __asm volatile (
+$5 = 0x8bf0204
+$6 = 0x20018100
+$7 = 0x20018107
+$8 = 0x260ca
+$9 = 0x210
+0x20018300 <s_privB>:	0x00000001	0x00000003	0x00000100	0x83828180
+0x20018310 <s_privB+16>:	0x87868584	0x8b8a8988	0x8f8e8d8c	0x93929190
+0x200181f8 <s_taskA+344>:	0x00000000	0x00000000	0x00000000	0x00000000
+$10 = 7
+$11 = 6
+
+Program received signal SIGINT, Interrupt.
+prvCheckTasksWaitingTermination () at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:6217
+6217	        while( uxDeletedTasksWaitingCleanUp > ( UBaseType_t ) 0U )
+
+--- after
+$12 = 0x0
+$13 = 0x260ca
+$14 = 0x0
+$15 = 0x0
+0x20018300 <s_privB>:	0x00000001	0x00000003	0x00000100	0x83828180
+0x20018310 <s_privB+16>:	0x87868584	0x8b8a8988	0x8f8e8d8c	0x93929190
+0x200181f8 <s_taskA+344>:	0x080484f5	0x080484f5	0x00000000	0x00000000
+0x30018200:	0x5ddf8274	0x01e56bb7	0xc1bcd126	0x0052baf3
+$16 = 0 '\000'
+$17 = 0x0
+0x8040200:	0xffffffff	0xffffffff	0xffffffff	0xffffffff
+$18 = 13
+$19 = 10
+$20 = {dmaMutex = 0x1, hTask = 0x2, dmaPending = 0x0, dmaDone = 0x1, dmaStatus = 0x0}
+$21 = 0x0
+$22 = 0x0
+
+Program received signal SIGINT, Interrupt.
+prvCheckTasksWaitingTermination () at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:6217
+6217	        while( uxDeletedTasksWaitingCleanUp > ( UBaseType_t ) 0U )
+
+--- +3s
+$23 = 19
+$24 = 14
+[Inferior 1 (Remote target) detached]

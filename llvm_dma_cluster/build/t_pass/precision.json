@@ -1,0 +1,383 @@
+{
+  "clusters": [
+    {
+      "body_bound": 16,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufShared",
+          "section": ".dma.s.0",
+          "sites": [
+            "tests/pass/precision.c:21",
+            "tests/pass/precision.c:22"
+          ],
+          "size": 16,
+          "users": [
+            "taskA",
+            "taskB"
+          ]
+        }
+      ],
+      "bytes_bound": 16,
+      "head": 0,
+      "head_buffer": "",
+      "head_section": ".dma.h.taskA,taskB",
+      "hosted_bound": 0,
+      "hosted_owners": [],
+      "hosted_section": ".dma.x.taskA,taskB",
+      "id": "s0",
+      "kind": "shared",
+      "owners": [
+        "taskA",
+        "taskB"
+      ],
+      "section": ".dma.s.0"
+    },
+    {
+      "body_bound": 48,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufA",
+          "section": ".dma.t.taskA",
+          "sites": [
+            "tests/pass/precision.c:21"
+          ],
+          "size": 32,
+          "users": [
+            "taskA"
+          ]
+        },
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufP1",
+          "section": ".dma.t.taskA",
+          "sites": [
+            "tests/pass/precision.c:21"
+          ],
+          "size": 8,
+          "users": [
+            "taskA"
+          ]
+        },
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufP2",
+          "section": ".dma.t.taskA",
+          "sites": [
+            "tests/pass/precision.c:21"
+          ],
+          "size": 8,
+          "users": [
+            "taskA"
+          ]
+        }
+      ],
+      "bytes_bound": 48,
+      "head": 0,
+      "head_buffer": "",
+      "head_section": ".dma.h.taskA",
+      "hosted_bound": 0,
+      "hosted_owners": [],
+      "hosted_section": ".dma.x.taskA",
+      "id": "t.taskA",
+      "kind": "task",
+      "owners": [
+        "taskA"
+      ],
+      "section": ".dma.t.taskA"
+    },
+    {
+      "body_bound": 56,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "taskB",
+          "head": 0,
+          "hosted": false,
+          "name": "bufAnn",
+          "section": ".dma.t.taskB",
+          "sites": [],
+          "size": 24,
+          "users": []
+        },
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufB",
+          "section": ".dma.t.taskB",
+          "sites": [
+            "tests/pass/precision.c:22"
+          ],
+          "size": 32,
+          "users": [
+            "taskB"
+          ]
+        }
+      ],
+      "bytes_bound": 56,
+      "head": 0,
+      "head_buffer": "",
+      "head_section": ".dma.h.taskB",
+      "hosted_bound": 0,
+      "hosted_owners": [],
+      "hosted_section": ".dma.x.taskB",
+      "id": "t.taskB",
+      "kind": "task",
+      "owners": [
+        "taskB"
+      ],
+      "section": ".dma.t.taskB"
+    },
+    {
+      "body_bound": 16,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": true,
+          "name": "bufH",
+          "section": ".dma.x.taskQ",
+          "sites": [
+            "tests/pass/precision.c:42",
+            "tests/pass/precision.c:43"
+          ],
+          "size": 16,
+          "users": [
+            "taskQ",
+            "taskT"
+          ]
+        },
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufQ",
+          "section": ".dma.t.taskQ",
+          "sites": [
+            "tests/pass/precision.c:43"
+          ],
+          "size": 16,
+          "users": [
+            "taskQ"
+          ]
+        }
+      ],
+      "bytes_bound": 32,
+      "head": 0,
+      "head_buffer": "",
+      "head_section": ".dma.h.taskQ",
+      "hosted_bound": 16,
+      "hosted_owners": [
+        "taskT"
+      ],
+      "hosted_section": ".dma.x.taskQ",
+      "id": "t.taskQ",
+      "kind": "task",
+      "owners": [
+        "taskQ"
+      ],
+      "section": ".dma.t.taskQ"
+    },
+    {
+      "body_bound": 8,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufTest",
+          "section": ".dma.t.taskS",
+          "sites": [
+            "tests/pass/precision.c:36"
+          ],
+          "size": 8,
+          "users": [
+            "taskS"
+          ]
+        }
+      ],
+      "bytes_bound": 8,
+      "head": 0,
+      "head_buffer": "",
+      "head_section": ".dma.h.taskS",
+      "hosted_bound": 0,
+      "hosted_owners": [],
+      "hosted_section": ".dma.x.taskS",
+      "id": "t.taskS",
+      "kind": "task",
+      "owners": [
+        "taskS"
+      ],
+      "section": ".dma.t.taskS"
+    },
+    {
+      "body_bound": 32,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "",
+          "head": 32,
+          "hosted": false,
+          "name": "s_memT",
+          "section": ".dma.h.taskT",
+          "sites": [
+            "tests/pass/precision.c:42"
+          ],
+          "size": 64,
+          "users": [
+            "taskT"
+          ]
+        }
+      ],
+      "bytes_bound": 64,
+      "head": 32,
+      "head_buffer": "s_memT",
+      "head_section": ".dma.h.taskT",
+      "hosted_bound": 0,
+      "hosted_owners": [],
+      "hosted_section": ".dma.x.taskT",
+      "id": "t.taskT",
+      "kind": "task",
+      "owners": [
+        "taskT"
+      ],
+      "section": ".dma.t.taskT"
+    },
+    {
+      "body_bound": 16,
+      "buffers": [
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufV",
+          "section": ".dma.t.taskV",
+          "sites": [
+            "tests/pass/precision.c:31"
+          ],
+          "size": 8,
+          "users": [
+            "taskV"
+          ]
+        },
+        {
+          "align": 1,
+          "forced": "",
+          "head": 0,
+          "hosted": false,
+          "name": "bufV2",
+          "section": ".dma.t.taskV",
+          "sites": [
+            "tests/pass/precision.c:34"
+          ],
+          "size": 8,
+          "users": [
+            "taskV"
+          ]
+        }
+      ],
+      "bytes_bound": 16,
+      "head": 0,
+      "head_buffer": "",
+      "head_section": ".dma.h.taskV",
+      "hosted_bound": 0,
+      "hosted_owners": [],
+      "hosted_section": ".dma.x.taskV",
+      "id": "t.taskV",
+      "kind": "task",
+      "owners": [
+        "taskV"
+      ],
+      "section": ".dma.t.taskV"
+    }
+  ],
+  "diagnostics": [
+    {
+      "func": "",
+      "kind": "struct-field",
+      "loc": "",
+      "msg": "s_memT: 필드 1 (오프셋 32) 부터 DMA 버퍼 → 앞 32 B 는 태그 밖 head, 구조체는 한 덩어리로 배치",
+      "severity": "warning",
+      "task": "taskT"
+    },
+    {
+      "func": "taskA",
+      "kind": "pointer-var",
+      "loc": "tests/pass/precision.c:21",
+      "msg": "gp 포인터 변수 경유: 모든 store 값을 후보로 사용",
+      "severity": "warning",
+      "task": "taskA"
+    },
+    {
+      "func": "taskB",
+      "kind": "unresolved-load",
+      "loc": "tests/pass/precision.c:22",
+      "msg": "지역/힙 포인터에서 읽은 버퍼 주소: 정적 해석 불가 → annotate 또는 SVF 단계 필요 [annotate(\"dma:...\") 버퍼가 있어 warning 으로 낮춤]",
+      "severity": "warning",
+      "task": "taskB"
+    },
+    {
+      "func": "taskH",
+      "kind": "heap-buffer",
+      "loc": "tests/pass/precision.c:23",
+      "msg": "힙 버퍼를 DMA 에 전달: cluster 내 DMA pool 로 치환 필요",
+      "severity": "error",
+      "task": "taskH"
+    },
+    {
+      "func": "taskS",
+      "kind": "stack-buffer",
+      "loc": "tests/pass/precision.c:36",
+      "msg": "지역(스택) 배열을 DMA 에 전달: static 승격 또는 annotate 필요",
+      "severity": "error",
+      "task": "taskS"
+    }
+  ],
+  "errors": 2,
+  "tasks": {
+    "taskA": {
+      "entry": "taskA"
+    },
+    "taskB": {
+      "entry": "taskB"
+    },
+    "taskH": {
+      "entry": "taskH"
+    },
+    "taskQ": {
+      "entry": "taskQ"
+    },
+    "taskS": {
+      "entry": "taskS"
+    },
+    "taskT": {
+      "entry": "taskT"
+    },
+    "taskV": {
+      "entry": "taskV"
+    },
+    "timerTask": {
+      "entry": "timerTask"
+    }
+  },
+  "version": 1
+}

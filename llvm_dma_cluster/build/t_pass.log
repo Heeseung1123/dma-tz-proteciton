@@ -1,0 +1,19 @@
+ok   tasks ['taskA', 'taskB', 'taskH', 'taskQ', 'taskS', 'taskT', 'taskV', 'timerTask']
+ok   timerTask 의 void(ptr) 간접 호출이 태스크 함수로 연결되지 않음
+ok   t.taskA = ['bufA', 'bufP1', 'bufP2'] (Argument 역추적 + 포인터 변수 후보 둘)
+ok   t.taskB = ['bufAnn', 'bufB'] (attack() 제외, annotate)
+ok   t.taskB owner = taskB 만 (attack 의 bufB 사용 무시)
+ok   bufShared → 공유 cluster {taskA,taskB}
+ok   gp: pointer-var warning
+ok   pvPortMalloc: heap-buffer error
+ok   지역 배열: stack-buffer error
+ok   taskS 의 정상 버퍼는 그대로 배치
+ok   taskB c->dst: unresolved-load 가 annotate 덕분에 warning
+ok   t.taskV = ['bufV', 'bufV2'] (inline asm svc #110, r1)
+ok   svc #111 은 sink 아님
+ok   errors = 2 (heap, stack)
+ok   struct 일부 DMA: s_memT head 32 (상수/가변 인덱스 모두 dst 필드), section .dma.h.taskT (32)
+ok   struct-field 경고 (head 설명)
+ok   shared_host: bufH 는 taskQ cluster 끝 (.dma.x.taskQ), 추가 region owner = taskT
+ok   bufH 는 별도 공유 cluster 를 만들지 않음
+ok   IR 에 section .dma.t.taskA 부여

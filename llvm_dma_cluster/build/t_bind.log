@@ -1,0 +1,41 @@
+#### 1) 플러그인 (LLVM 18)
+ninja: no work to do.
+#### ⓪ Secure 0차 (baseline GCC 빌드의 import library)
+#### 2) NS 2-pass
+== 1) 컴파일 (pass 1)
+== 2) 1차 링크
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+[dma-cluster] warning struct-field (vDmaTaskA) : s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치
+== 3) 생성기
+[gen] warning struct-field        s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치
+[gen] c0 t.vDmaTaskA          owners=vDmaTaskA                bound   352 B → head  96 + cap   256 B (+guard 256), 앞 칸 160 B
+[gen]    앞 칸 NS 데이터 133/160 B: htim6, KernelState, s_dmaChannelMutex, s_dmaStatusWord, ulMaxPRIGROUPValue, uwTick, ucMaxSysCallPriority
+[gen] c1 t.vDmaTaskB          owners=vDmaTaskB                bound   320 B → head   0 + cap   320 B (+guard 256), 앞 칸 192 B
+[gen]    끝 공유 버퍼 64 B (guard 바로 앞), 추가 NS-MPU region: vDmaTaskA
+[gen]    앞 칸 NS 데이터 96/192 B: s_privB
+[gen] cluster 2 개 생성 → /home/sysop/dma-tz/llvm_dma_cluster/build/t_bind/ns/gen
+== 4) dma_regions.h 사용 파일 재컴파일 + manifest
+== 5) 2차 링크
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+[dma-cluster] warning struct-field (vDmaTaskA) : s_taskA: 필드 1 (오프셋 96) 부터 DMA 버퍼 → 앞 96 B 는 태그 밖 head, 구조체는 한 덩어리로 배치
+== 6) 검증
+c0 t.vDmaTaskA          cluster [0x20018100,0x20018200) guard [0x20018200,0x20018300)
+c1 t.vDmaTaskB          cluster [0x200183c0,0x20018500) guard [0x20018500,0x20018600)
+cluster 안 미사용 0 B (256 B 올림), guard 512 B
+manifest @ 0x8040400: count=2
+OK
+완료: /home/sysop/dma-tz/llvm_dma_cluster/build/t_bind/ns/ns.elf
+#### 3) Secure ②③④⑤
+== ② Secure 소스 → LLVM IR (분석 전용, 실제 바이너리는 GCC 가 만든다)
+== ③ guard 블록에 나눠 담기
+guard 블록 2 개 사용 2 개
+  guard @0x30018200 : g_tzic_log0(116) g_tzic_sum(8) xStart(8) g_tzic_sr3_at_arm(4) pSecureErrorCallback(4) pxEnd(4) s_ns_status(4) xFreeBytesRemaining(4) xMinimumEverFreeBytesRemaining(4)   156/256 B
+  guard @0x30018500 : g_tzic_log1(116)   116/256 B
+Secure RAM 에서 guard 로 옮긴 총량: 272 B
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: warning: /home/sysop/dma-tz/llvm_dma_cluster/build/t_bind/secure/secure.elf has a LOAD segment with RWX permissions
+   text	   data	    bss	    dec	    hex	filename
+  13456	     64	  12224	  25744	   6490	/home/sysop/dma-tz/llvm_dma_cluster/build/t_bind/secure/secure.elf
+== ⑤ veneer 비교 (⓪ vs ④)
+veneer 동일 (16 개) → NS 재링크 불필요
+[check_pair] dma_boot_config() 예상 = 0: count 2, guard 결합 2 블록
+#### 전체 OK: /home/sysop/dma-tz/llvm_dma_cluster/build/t_bind

@@ -1,0 +1,2 @@
+/home/sysop/dma-tz/llvm_dma_cluster/secure/secure_guard_bind.c:19:12:prvIsGuardBlock	40	static
+/home/sysop/dma-tz/llvm_dma_cluster/secure/secure_guard_bind.c:33:5:guard_bind_init	32	static

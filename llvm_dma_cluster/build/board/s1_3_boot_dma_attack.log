@@ -1,0 +1,71 @@
+add symbol table from file "/home/sysop/dma-tz/llvm_dma_cluster/build/ns/ns.elf"
+0x08046d18 in prvCheckTasksWaitingTermination () at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:6217
+6217	        while( uxDeletedTasksWaitingCleanUp > ( UBaseType_t ) 0U )
+STM32 Successfully completed reset operation (System reset)
+Loading section .isr_vector, size 0x1f8 lma 0xc000000
+Loading section .text, size 0x3178 lma 0xc0001f8
+Loading section .rodata, size 0xa0 lma 0xc003370
+Loading section .init_array, size 0x8 lma 0xc003410
+Loading section .fini_array, size 0x8 lma 0xc003418
+Loading section .data, size 0x20 lma 0xc003420
+Loading section .gbind_zero_table, size 0x10 lma 0xc003440
+Loading section .gnu.sgstubs, size 0x80 lma 0xc03e000
+Start address 0x0c0032ac, load size 13520
+Transfer rate: 15 KB/sec, 1690 bytes/write.
+Loading section ._user_heap_stack, size 0x600 lma 0x2001d1f0
+Loading section .isr_vector, size 0x1f8 lma 0x8040000
+Loading section .dma_manifest, size 0xac lma 0x8040400
+Loading section .privileged_functions, size 0x7ac0 lma 0x80404c0
+Loading section .freertos_system_calls, size 0x480 lma 0x8047f80
+Loading section .text, size 0x16f0 lma 0x8048400
+Loading section .rodata, size 0x360 lma 0x8049b00
+Loading section .ARM, size 0x48 lma 0x8049e60
+Loading section .dma_zero_table, size 0x10 lma 0x8049ea8
+Loading section .data, size 0x27e8 lma 0x8049ec0
+Start address 0x080484a0, load size 51828
+Transfer rate: 24 KB/sec, 4711 bytes/write.
+STM32 Successfully completed reset operation (System reset)
+
+=== 1. boot
+Breakpoint 1 at 0xc002e8a: file /home/sysop/dma-tz/llvm_dma_cluster/secure/secure_dma_boot.c, line 41.
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, dma_boot_config () at /home/sysop/dma-tz/llvm_dma_cluster/secure/secure_dma_boot.c:41
+41	    const struct dma_manifest *m = (const struct dma_manifest *)DMA_MANIFEST_NS_ADDR;
+0x0c0005ae in main () at /home/sysop/dma-tz/llvm_dma_cluster/src/Projects/STM32L562E-DK/Applications/FreeRTOS/FreeRTOS_SecureIOToggle_TrustZone/Secure/Src/main.c:172
+172	  g_dma_boot_status = dma_boot_config();
+Value returned is $1 = 0
+$2 = 1
+rnr 4: RBAR=20018103 RLAR=200181e1
+rnr 5: RBAR=200183c3 RLAR=200184e1
+$3 = 0x24
+
+Program received signal SIGINT, Interrupt.
+prvCheckTasksWaitingTermination () at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:6217
+6217	        while( uxDeletedTasksWaitingCleanUp > ( UBaseType_t ) 0U )
+
+=== 2. normal DMA (60 s)
+$4 = 0
+$5 = 122
+$6 = 87
+0x20018100 <s_taskA+96>:	0x00	0x01	0x02	0x03	0x04	0x05	0x06	0x07
+0x200183c0 <s_dmaDstB>:	0x80	0x81	0x82	0x83	0x84	0x85	0x86	0x87
+0x200184c0 <s_dmaShared>:	0x00	0x01	0x02	0x03	0x04	0x05	0x06	0x07
+0x200184e0 <s_dmaShared+32>:	0x80	0x81	0x82	0x83	0x84	0x85	0x86	0x87
+$7 = 0x0
+
+=== 3. attack
+$8 = {0, -1, -1, -1, -1, -1, 0, -1}
+$9 = 0x0
+$10 = 0x0
+$11 = 0x0
+$12 = 0x8046d12
+#0  prvCheckTasksWaitingTermination () at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:6217
+#1  prvIdleTask (pvParameters=<optimized out>) at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/tasks.c:5934
+#2  0x08049a2c in xPortSysTickHandler () at /home/sysop/dma-tz/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33/non_secure/port.c:1104
+
+--- TZIC log (guard 안 Secure 객체)
+$13 = {total = 0x0, other = 0x0}
+$14 = {count = 0x0, ev = {{seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}}}
+$15 = {count = 0x0, ev = {{seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}, {seq = 0x0, dir = 0x0, sr3 = 0x0, ccr = 0x0, cndtr = 0x0, cpar = 0x0, cmar = 0x0}}}
+[Inferior 1 (Remote target) detached]

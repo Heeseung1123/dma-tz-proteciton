@@ -1,0 +1,16 @@
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/intrinsics_gen.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/omp_gen.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/acc_gen.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/RISCVTargetParserTableGen.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/DmaCluster.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/install-DmaCluster.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/install-DmaCluster-stripped.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/SecureGuardSelect.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/install-SecureGuardSelect.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/install-SecureGuardSelect-stripped.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/edit_cache.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/rebuild_cache.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/list_install_components.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/install.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/install/local.dir
+/home/sysop/dma-tz/llvm_dma_cluster/build/pass/CMakeFiles/install/strip.dir

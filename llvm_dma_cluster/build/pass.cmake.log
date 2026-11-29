@@ -1,0 +1,8 @@
+-- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+-- Could NOT find CURL (missing: CURL_LIBRARY CURL_INCLUDE_DIR) 
+-- LLVM 18.1.8 at /home/sysop/opt/root18/usr/lib/llvm-18/lib/cmake/llvm
+-- Registering DmaCluster as a pass plugin (static build: OFF)
+-- Registering SecureGuardSelect as a pass plugin (static build: OFF)
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/sysop/dma-tz/llvm_dma_cluster/build/pass
