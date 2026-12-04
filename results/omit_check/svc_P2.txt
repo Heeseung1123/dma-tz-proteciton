@@ -1,0 +1,42 @@
+mrs	r3, IPSR
+cbz	r3, c000b90
+movw	ip, #48	@ 0x30
+movt	ip, #12288	@ 0x3000
+ldrb.w	r3, [ip]
+cbnz	r3, c000b90
+movs	r3, #1
+strb.w	r3, [ip]
+movw	r3, #8
+movt	r3, #20482	@ 0x5002
+str	r0, [r3, #8]
+str	r1, [r3, #12]
+str	r2, [r3, #4]
+subs	r2, #1
+adds	r2, r2, r1
+bcs.n	c000b82
+ttat	r0, r1
+ttat	ip, r2
+cmp	r0, ip
+bne.n	c000b82
+tst.w	ip, #524288	@ 0x80000
+beq.n	c000b82
+ttt	r0, r1
+ttt	ip, r2
+cmp	r0, ip
+bne.n	c000b82
+tst.w	ip, #2097152	@ 0x200000
+beq.n	c000b82
+ldr.w	ip, [r3]
+orr.w	ip, ip, #1
+str.w	ip, [r3]
+movs	r0, #0
+mov	ip, lr
+bxns	lr
+movw	ip, #48	@ 0x30
+movt	ip, #12288	@ 0x3000
+movs	r0, #0
+strb.w	r0, [ip]
+mov.w	r0, #4294967295	@ 0xffffffff
+mov	ip, lr
+msr	CPSR_f, lr
+bxns	lr

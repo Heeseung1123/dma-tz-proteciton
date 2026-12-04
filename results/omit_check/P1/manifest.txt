@@ -1,0 +1,8 @@
+variant=P1 profile=P1 S=-O0 NS=-O1 defs=[]
+git=4a1c6eb214b7b844ad6017350bc62f9d0b3ed635 dirty=
+arm-none-eabi-gcc (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623
+048a303592cbb3e6c86238031cffaf26e169461452febf6b70c36e13d87e6038  FreeRTOS_SecureIOToggle_TrustZone_NonSecure.elf
+2bdd0edc6591b2944a824e74707b2a92f5fc377921e086a831abad986f875513  FreeRTOS_SecureIOToggle_TrustZone_Secure.elf
+   text	   data	    bss	    dec	    hex	filename
+  35256	  10240	  12624	  58120	   e308	results/omit_check/P1/FreeRTOS_SecureIOToggle_TrustZone_NonSecure.elf
+  11984	     40	  11984	  24008	   5dc8	results/omit_check/P1/FreeRTOS_SecureIOToggle_TrustZone_Secure.elf

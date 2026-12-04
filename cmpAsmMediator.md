@@ -709,3 +709,251 @@ TrustZone 이 없는 포트(ARM_CM33_NTZ)나 MPU 가 없는 포트의 전환은 
 - **warm 은 빌드 간 비교로 우열을 말할 수 없다.** 같은 C 중재자 코드가 warm 에서 빌드마다 +64 (110 MHz), +16 (32 MHz) 다르다. 1-way ICACHE conflict miss 가 원인으로 보인다 (§9.7 SVC 경로 warm miss 10 회) [실측 + 추정]. 그래서 110/warm 의 +9 는 배치 영향 안에 묻힌다.
 - **off/cold 는 빌드 간 차이가 −14 ~ 0 으로 작다.** 이 조건에서 SVC 경로는 테이블 최선보다 43 ~ 99, 테이블 최악보다 118 ~ 345 cycle 적다 [실측].
 - warm 을 공정하게 비교하려면 테이블 최선/최악을 SVC 빌드 안에서 재야 한다 (미측정).
+
+## 13. asm 중재자가 생략한 명령: ELF 디스어셈블 대조 [실측: objdump, 보드 실행 없음]
+
+**목적.** §6 의 사이클 분해("FP 정리", "컴파일러 코드")를 **명령 단위**로 확인한다. 같은 빌드 안의 C NSC `SECURE_dma_m2m_start` (+ `verify_inst`) 와
+SVC 경로 asm `SECURE_dma_m2m_start_svc` 를 비교한다.
+
+**빌드.** `scripts/eval/build_variant.sh omit_check {P1,P2} {P1,P2}` (BENCH 매크로 없음 = 기본 빌드, git `4a1c6eb` clean,
+GCC 14.3.1 `14.3.rel1.20251027`). ELF·map·list 는 `results/omit_check/{P1,P2}/` (gitignore), 리스팅 발췌는
+`results/omit_check/{c,svc}_{P1,P2}.txt`. 재현:
+```
+arm-none-eabi-objdump -d --no-show-raw-insn results/omit_check/P1/*_Secure.elf \
+  | awk '/<__acle_se_SECURE_dma_m2m_start>:/,/^$/'      # C NSC
+#   <verify_inst>:, <__acle_se_SECURE_dma_m2m_start_svc>: 도 같은 방법
+```
+
+### 13.1 C NSC 리스팅 (P1, Secure -O0) — 태그별 분류
+
+태그: **F** FP 정리 · **S** FPSCR 정리 · **I** 정수 레지스터 정리 · **P** prologue/epilogue · **V** 인자 spill/reload ·
+**L** literal pool 적재 · **C** 함수 호출 · **Z** `len==0` 검사 · **D+** DMA 부가 작업 · **R** 반환값 경유 ·
+**O** -O0 중복 · 표시 없음 = asm 에도 같은 일이 있다 (`s_busy`, 검사, DMA 설정, r12 정리, `bxns`).
+✗ = asm 에서 생략, (거부) = 성공 경로에서 실행되지 않음.
+
+```
+c000e68 push    {r7, lr}              P ✗
+c000e6a sub     sp, #24               P ✗
+c000e6c add     r7, sp, #0            P ✗  frame pointer
+c000e6e str     r0, [r7, #12]         V ✗  src spill
+c000e70 str     r1, [r7, #8]          V ✗  dst spill
+c000e72 str     r2, [r7, #4]          V ✗  len spill
+c000e74 ldr     r3, [r7, #4]          V ✗
+c000e76 cmp     r3, #0                Z ✗
+c000e78 beq.n   (reject)              Z ✗
+c000e7a ldr     r3, [pc, #208]        L ✗  &s_busy
+c000e7c ldrb    r3, [r3, #0]               s_busy
+c000e7e uxtb    r3, r3                O ✗
+c000e80 cmp     r3, #0
+c000e82 beq.n   c000e8a
+c000e84 mov.w   r3, #-1               R    (거부)
+c000e88 b.n     c000eda                    (거부)
+c000e8a ldr     r3, [r7, #8]          V ✗
+c000e8c str     r3, [r7, #20]         V ✗  지역변수 a
+c000e8e ldr     r1, [r7, #4]          V ✗
+c000e90 ldr     r0, [r7, #20]         V ✗
+c000e92 bl      verify_inst           C ✗  → verify_inst 14 명령 + bx lr (C ✗)
+c000e96 mov     r3, r0                C ✗
+c000e98 cmp     r3, #0                C ✗
+c000e9a bne.n   c000ea2               C ✗
+c000e9c mov.w   r3, #-1               R    (거부)
+c000ea0 b.n     c000eda                    (거부)
+c000ea2 ldr     r3, [pc, #168]        L ✗  &s_busy (재적재)
+c000ea4 movs    r2, #1
+c000ea6 strb    r2, [r3, #0]               s_busy = 1
+c000ea8 ldr     r3, [pc, #164]        L ✗  &DMA1_Channel1
+c000eaa ldr     r3, [r3, #0]          D+ ✗ CCR 읽기
+c000eac ldr     r2, [pc, #160]        L ✗
+c000eae bic.w   r3, r3, #1            D+ ✗ EN = 0
+c000eb2 str     r3, [r2, #0]          D+ ✗
+c000eb4 ldr     r2, [pc, #152]        L ✗
+c000eb6 ldr     r3, [r7, #12]         V ✗
+c000eb8 str     r3, [r2, #8]               CPAR
+c000eba ldr     r2, [pc, #148]        L ✗
+c000ebc ldr     r3, [r7, #8]          V ✗
+c000ebe str     r3, [r2, #12]              CM0AR
+c000ec0 ldr     r2, [pc, #140]        L ✗
+c000ec2 ldr     r3, [r7, #4]          V ✗
+c000ec4 str     r3, [r2, #4]               CNDTR
+c000ec6 ldr     r3, [pc, #140]        L ✗  &DMA1
+c000ec8 movs    r2, #1                D+ ✗
+c000eca str     r2, [r3, #4]          D+ ✗ IFCR = CGIF1
+c000ecc ldr     r3, [pc, #128]        L ✗
+c000ece ldr     r3, [r3, #0]               CCR
+c000ed0 ldr     r2, [pc, #124]        L ✗
+c000ed2 orr.w   r3, r3, #1
+c000ed6 str     r3, [r2, #0]               EN = 1
+c000ed8 movs    r3, #0                R
+c000eda mov     r0, r3                R ✗
+c000edc adds    r7, #24               P ✗
+c000ede mov     sp, r7                P ✗
+c000ee0 ldmia.w sp!, {r7, lr}         P ✗
+c000ee4 mov     r1, lr                I ✗
+c000ee6 mov     r2, lr                I ✗
+c000ee8 mov     r3, lr                I ✗
+c000eea vmov.f32 s0, #1.0             F ✗
+   ...  vmov.f32 s1 … s14, #1.0       F ✗  (14 명령)
+c000f26 vmov.f32 s15, #1.0            F ✗
+c000f2a msr     CPSR_fs, lr           I ✗  APSR + GE 정리 (asm: 거부 경로에서만 msr APSR_nzcvq)
+c000f2e push    {r4}                  S ✗
+c000f30 vmrs    ip, fpscr             S ✗
+c000f34 movw    r4, #0xff60           S ✗
+c000f38 movt    r4, #0x0fff           S ✗
+c000f3c and.w   ip, ip, r4            S ✗  FPSCR 의 NZCV 와 누적 예외 비트 지움
+c000f40 vmsr    fpscr, ip             S ✗
+c000f44 pop     {r4}                  S ✗
+c000f46 mov     ip, lr                     r12 정리 (asm 도 같음)
+c000f48 bxns    lr
+c000f4c .word   0x30000040                 literal: s_busy
+c000f50 .word   0x50020008                 literal: DMA1_Channel1
+c000f54 .word   0x50020000                 literal: DMA1
+```
+
+`verify_inst` (P1/P2 같은 명령열, 17 명령): `subs adds bcs ttat ttat cmp bne ubfx cbz ttt ttt cmp bne ubfx bx | movs bx`.
+검사 14 명령은 asm 에 인라인으로 남고 (`ubfx/cbz` → `tst/beq`, 끝의 `ubfx r0` → `tst/beq`), `bx lr` 이 생략된다.
+
+### 13.2 C NSC 리스팅 (P2, Secure -O1)
+
+```
+c000978 cmp     r2, #0                Z ✗
+c00097a beq.n   c000a22               Z ✗  → 거부 경로 (아래 복제본)
+c00097c push    {r4, r5, r6, lr}      P ✗
+c00097e mov     r5, r0                V ✗  bl 너머로 인자 보존
+c000980 mov     r4, r1                V ✗
+c000982 mov     r6, r2                V ✗
+c000984 ldr     r3, [pc, #272]        L ✗  &s_busy
+c000986 ldrb    r3, [r3, #0]
+c000988 cmp     r3, #0
+c00098a bne.n   c000a8c
+c00098c mov     r1, r2                V ✗  verify_inst 인자 재배치
+c00098e mov     r0, r4                V ✗
+c000990 bl      verify_inst           C ✗  (+ bx lr C ✗)
+c000994 cmp     r0, #0                C ✗
+c000996 beq.n   c000a92               C ✗
+c000998 movs    r1, #1
+c00099a ldr     r3, [pc, #252]        L ✗  &s_busy (재적재)
+c00099c strb    r1, [r3, #0]               s_busy = 1
+c00099e ldr     r3, [pc, #252]        L ✗  &DMA1
+c0009a0 ldr     r2, [r3, #8]          D+ ✗
+c0009a2 bic.w   r2, r2, #1            D+ ✗
+c0009a6 str     r2, [r3, #8]          D+ ✗ EN = 0
+c0009a8 str     r5, [r3, #16]              CPAR
+c0009aa str     r4, [r3, #20]              CM0AR
+c0009ac str     r6, [r3, #12]              CNDTR
+c0009ae str     r1, [r3, #4]          D+ ✗ IFCR = CGIF1
+c0009b0 ldr     r2, [r3, #8]
+c0009b2 orrs    r2, r1
+c0009b4 str     r2, [r3, #8]               EN = 1
+c0009b6 movs    r0, #0
+c0009b8 ldmia.w sp!, {r4, r5, r6, lr} P ✗
+c0009bc mov     r1/r2/r3, lr  (3)     I ✗
+c0009c2 vmov.f32 s0 … s15, #1.0 (16)  F ✗
+c000a02 msr     CPSR_fs, lr           I ✗
+c000a06 push {r4} / vmrs / movw / movt / and.w / vmsr / pop {r4}   S ✗ (7)
+c000a1e mov     ip, lr
+c000a20 bxns    lr
+c000a22 mov.w   r0, #-1                    len==0 거부 경로:
+c000a26 … c000a8a                     I F S ✗  위 c0009bc ~ c000a20 의 정리 28 명령 + bxns 를 **통째로 복제**
+c000a8c mov.w r0, #-1 / b.n c0009b8        (busy 거부)
+c000a92 mov.w r0, #-1 / b.n c0009b8        (검사 거부)
+c000a98 .word 0x30000030 / .word 0x50020000
+```
+
+-O1 에서는 frame pointer 와 메모리 spill 이 사라지지만, `bl verify_inst` 너머로 인자를 지키기 위한 `push {r4-r6}` 와 `mov` 5 개가 생긴다.
+CMSE 정리 28 명령은 -O0 과 같고, `bxns` 경로가 둘이라 코드에 두 번 들어간다.
+
+### 13.3 asm `SECURE_dma_m2m_start_svc` 리스팅 (P1 = P2 명령열)
+
+```
+ 1 mrs    r3, IPSR            모드 검사 (asm 에만)
+ 2 cbz    r3, →39
+ 3 movw   ip, #:lower16:s_busy     literal 대신 movw/movt
+ 4 movt   ip, #:upper16:s_busy
+ 5 ldrb.w r3, [ip]
+ 6 cbnz   r3, →39
+ 7 movs   r3, #1
+ 8 strb.w r3, [ip]            s_busy = 1
+ 9 movw   r3, #0x0008
+10 movt   r3, #0x5002         DMA1_Channel1 (Secure alias)
+11 str    r0, [r3, #8]        CPAR   (r0 해제)
+12 str    r1, [r3, #12]       CM0AR
+13 str    r2, [r3, #4]        CNDTR  (r2 해제)
+14 subs   r2, #1
+15 adds   r2, r2, r1          끝 주소, C = 오버플로 (len==0 포함)
+16 bcs.n  →35
+17 ttat   r0, r1
+18 ttat   ip, r2
+19 cmp    r0, ip
+20 bne.n  →35
+21 tst.w  ip, #0x80000        bit19 RW
+22 beq.n  →35
+23 ttt    r0, r1
+24 ttt    ip, r2
+25 cmp    r0, ip
+26 bne.n  →35
+27 tst.w  ip, #0x200000       bit21
+28 beq.n  →35
+29 ldr.w  ip, [r3]
+30 orr.w  ip, ip, #1
+31 str.w  ip, [r3]            EN = 1
+32 movs   r0, #0
+33 mov    ip, lr              r12 정리
+34 bxns   lr
+35 movw   ip, #:lower16:s_busy     (거부: 잠금 해제)
+36 movt   ip, #:upper16:s_busy
+37 movs   r0, #0
+38 strb.w r0, [ip]
+39 mov.w  r0, #-1
+40 mov    ip, lr
+41 msr    CPSR_f, lr          APSR_nzcvq 정리 (거부 경로만)
+42 bxns   lr
+```
+
+P1 과 P2 의 차이는 `s_busy` 주소 상수 (`movw ip, #0x40` vs `#0x30`) 와 분기 대상 주소뿐이다 (링크 배치 차이) [실측: diff].
+§1 의 "기계어가 같다" 는 "명령열이 같고 주소 상수만 다르다" 로 읽어야 한다.
+
+### 13.4 성공 경로 실행 명령 수 (NSC 진입 ~ `bxns`)
+
+| 태그 | 내용 | C P1 | C P2 | asm |
+|---|---|---|---|---|
+| F | FP 정리 `vmov.f32 s0–s15` | 16 | 16 | **0** |
+| S | FPSCR 정리 (`push {r4}` `vmrs` `movw` `movt` `and` `vmsr` `pop {r4}`) | 7 | 7 | **0** |
+| I | 정수 정리 `mov r1/r2/r3, lr`, `msr CPSR_fs` | 4 | 4 | **0** (거부 경로만 `msr`) |
+| P | prologue/epilogue | 6 | 2 | **0** |
+| V | 인자 spill/reload, 인자 보존 `mov` | 11 | 5 | **0** |
+| L | literal pool 적재 | 10 | 3 | **0** (`movw/movt` 4 로 대체) |
+| C | `bl`, `bx lr`, 반환값 `mov/cmp/b<cc>` | 5 | 4 | **0** |
+| Z | `len==0` `cmp/beq` | 2 | 2 | **0** (`bcs` 에 흡수) |
+| D+ | `CCR.EN=0` (`ldr/bic/str`), `IFCR=CGIF1` | 5 | 4 | **0** (불변식, gap H) |
+| O/R | `uxtb`, `mov r0, r3` | 2 | 0 | **0** |
+| — | `s_busy` 검사·잠금 | 5 | 5 | 6 (`movw/movt` 포함) |
+| — | NS-MPU / S-MPU 검사 | 14 | 14 | 15 |
+| — | DMA 설정 (CPAR/CM0AR/CNDTR, EN=1) | 6 | 6 | 8 (주소 `movw/movt` 포함) |
+| — | 반환값, r12 정리, `bxns` | 3 | 3 | 3 |
+| — | 모드 검사 `mrs ipsr/cbz` | — | — | 2 |
+| | **합계** | **96** | **75** | **34** |
+
+- 교차 확인: NS veneer 3 명령을 더하면 C P1 99, P2 78 로 §6 stepi 추적값과 같다 [실측].
+- **생략 명령 합계:** P1 68 (CMSE 정리 27, 스택·프레임 17, literal 10, 호출 5, 생략 검사·DMA 7, 기타 2), P2 47 (27 + 7 + 3 + 4 + 6). 두 프로필 모두 남는 28 명령 (`s_busy` 5, 검사 14, DMA 6, 반환·r12·`bxns` 3) 이 asm 34 명령의 대응분이다.
+  **CMSE 정리 27 명령은 최적화 레벨과 무관하게 항상 들어간다.** 스택·프레임·literal 은 -O1 에서 크게 준다. §6 사이클 분해 (FP 정리가 가장 큰 단일 항목, P2 차이의 70 %) 와 일치한다.
+
+### 13.5 크기와 스택
+
+| | C P1 | C P2 | asm (P1 = P2) |
+|---|---|---|---|
+| 코드 | 226 B + literal 12 B + `verify_inst` 50 B | 296 B + literal 8 B + `verify_inst` 46 B | **126 B**, literal 0 |
+| 스택 (`-fstack-usage`) | 32 B | 16 B | **0** (`ignoring_inline_asm`) |
+| `bxns` 경로 | 1 | 2 (정리 코드 복제) | 2 (각 3~4 명령) |
+
+.su 값에는 프레임 해제 뒤의 `push {r4}` 4 B 가 들어가지 않는다. 최대 깊이는 바뀌지 않는다.
+
+### 13.6 생략이 안전한 근거
+
+| 생략 | 근거 |
+|---|---|
+| F, S (FP·FPSCR 정리) | asm 은 FP 명령을 실행하지 않는다. s0–s15·FPSCR 에는 NS 값이 그대로 있어 누출할 Secure 정보가 없다. Secure FP context 도 활성화되지 않는다 (CONTROL_S.SFPA = 0) [아키텍처 도출, ACLE CMSE 요구사항 절 번호 미확인] |
+| I (r1–r3, APSR) | r1 = NS dst, r2 = dst+len−1, r3 = DMA1_Channel1_S 고정 주소 또는 1. 성공 경로의 플래그는 `tst #imm`·`movs` 결과. 거부 경로는 TTT 결과 비교 플래그가 남을 수 있어 `msr APSR_nzcvq` 로 덮는다. GE 비트는 SIMD 명령을 쓰지 않으므로 NS 값 그대로다 [코드 + 아키텍처 도출] |
+| P (prologue/epilogue, frame pointer) | r4–r11·SP 를 쓰지 않고 `bl` 이 없어 LR 을 보존할 필요가 없다 (AAPCS). 메모리 지역 변수가 없어 frame pointer 가 필요 없다 |
+| V, L, C | 인자를 레지스터에 둔 채 DMA 레지스터에 먼저 써서 r0/r2 를 비운다. 주소는 `movw/movt`. 검사는 인라인 |
+| Z | `subs/adds` 가 len = 0 에서 C = 1 → `bcs` 거부 (dst = 0, len = 0 은 NS-MPU RW 비트로 거부) |
+| D+ | `s_busy == 0` 이면 EN == 0 이고 CGIF1 은 ISR 이 이미 지웠다 (gap-analysis H-3) |

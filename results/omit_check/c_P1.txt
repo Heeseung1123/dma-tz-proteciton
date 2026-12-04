@@ -1,0 +1,89 @@
+push	{r7, lr}
+sub	sp, #24
+add	r7, sp, #0
+str	r0, [r7, #12]
+str	r1, [r7, #8]
+str	r2, [r7, #4]
+ldr	r3, [r7, #4]
+cmp	r3, #0
+beq.n	c000e84 <__acle_se_SECURE_dma_m2m_start+0x1c>
+ldr	r3, [pc, #208]	@ (c000f4c <__acle_se_SECURE_dma_m2m_start+0xe4>)
+ldrb	r3, [r3, #0]
+uxtb	r3, r3
+cmp	r3, #0
+beq.n	c000e8a <__acle_se_SECURE_dma_m2m_start+0x22>
+mov.w	r3, #4294967295	@ 0xffffffff
+b.n	c000eda <__acle_se_SECURE_dma_m2m_start+0x72>
+ldr	r3, [r7, #8]
+str	r3, [r7, #20]
+ldr	r1, [r7, #4]
+ldr	r0, [r7, #20]
+bl	c000e34 <verify_inst>
+mov	r3, r0
+cmp	r3, #0
+bne.n	c000ea2 <__acle_se_SECURE_dma_m2m_start+0x3a>
+mov.w	r3, #4294967295	@ 0xffffffff
+b.n	c000eda <__acle_se_SECURE_dma_m2m_start+0x72>
+ldr	r3, [pc, #168]	@ (c000f4c <__acle_se_SECURE_dma_m2m_start+0xe4>)
+movs	r2, #1
+strb	r2, [r3, #0]
+ldr	r3, [pc, #164]	@ (c000f50 <__acle_se_SECURE_dma_m2m_start+0xe8>)
+ldr	r3, [r3, #0]
+ldr	r2, [pc, #160]	@ (c000f50 <__acle_se_SECURE_dma_m2m_start+0xe8>)
+bic.w	r3, r3, #1
+str	r3, [r2, #0]
+ldr	r2, [pc, #152]	@ (c000f50 <__acle_se_SECURE_dma_m2m_start+0xe8>)
+ldr	r3, [r7, #12]
+str	r3, [r2, #8]
+ldr	r2, [pc, #148]	@ (c000f50 <__acle_se_SECURE_dma_m2m_start+0xe8>)
+ldr	r3, [r7, #8]
+str	r3, [r2, #12]
+ldr	r2, [pc, #140]	@ (c000f50 <__acle_se_SECURE_dma_m2m_start+0xe8>)
+ldr	r3, [r7, #4]
+str	r3, [r2, #4]
+ldr	r3, [pc, #140]	@ (c000f54 <__acle_se_SECURE_dma_m2m_start+0xec>)
+movs	r2, #1
+str	r2, [r3, #4]
+ldr	r3, [pc, #128]	@ (c000f50 <__acle_se_SECURE_dma_m2m_start+0xe8>)
+ldr	r3, [r3, #0]
+ldr	r2, [pc, #124]	@ (c000f50 <__acle_se_SECURE_dma_m2m_start+0xe8>)
+orr.w	r3, r3, #1
+str	r3, [r2, #0]
+movs	r3, #0
+mov	r0, r3
+adds	r7, #24
+mov	sp, r7
+ldmia.w	sp!, {r7, lr}
+mov	r1, lr
+mov	r2, lr
+mov	r3, lr
+vmov.f32	s0, #112	@ 0x3f800000  1.0
+vmov.f32	s1, #112	@ 0x3f800000  1.0
+vmov.f32	s2, #112	@ 0x3f800000  1.0
+vmov.f32	s3, #112	@ 0x3f800000  1.0
+vmov.f32	s4, #112	@ 0x3f800000  1.0
+vmov.f32	s5, #112	@ 0x3f800000  1.0
+vmov.f32	s6, #112	@ 0x3f800000  1.0
+vmov.f32	s7, #112	@ 0x3f800000  1.0
+vmov.f32	s8, #112	@ 0x3f800000  1.0
+vmov.f32	s9, #112	@ 0x3f800000  1.0
+vmov.f32	s10, #112	@ 0x3f800000  1.0
+vmov.f32	s11, #112	@ 0x3f800000  1.0
+vmov.f32	s12, #112	@ 0x3f800000  1.0
+vmov.f32	s13, #112	@ 0x3f800000  1.0
+vmov.f32	s14, #112	@ 0x3f800000  1.0
+vmov.f32	s15, #112	@ 0x3f800000  1.0
+msr	CPSR_fs, lr
+push	{r4}
+vmrs	ip, fpscr
+movw	r4, #65376	@ 0xff60
+movt	r4, #4095	@ 0xfff
+and.w	ip, ip, r4
+vmsr	fpscr, ip
+pop	{r4}
+mov	ip, lr
+bxns	lr
+nop
+.word	0x30000040
+.word	0x50020008
+.word	0x50020000
